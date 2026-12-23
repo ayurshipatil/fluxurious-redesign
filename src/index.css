@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #F6F4EF;
+  --color-surface: #FFFFFF;
+  --color-tint: #ECE8DF;
+  --color-obsidian: #111114;
+  --color-obsidian-soft: #1B1B20;
+  --color-ink: #111114;
+  --color-ink-secondary: #43434C;
+  --color-ink-muted: #5E5E68;
+  --color-ink-on-dark: #F6F4EF;
+  --color-ink-on-dark-muted: #B6B5BF;
+  --color-line: #D4D0C7;
+  --color-line-strong: #B4AFA4;
+  --color-line-dark: #2C2C34;
+  --color-accent: #6418C3;
+  --color-accent-hover: #4C1197;
+  --color-accent-bright: #C892FF;
+  --color-accent-tint: #EFE7FB;
+  --color-live: #15803D;
+  --color-live-bright: #4ADE80;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    overflow-x: clip;
+    min-block-size: 100dvh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #FFFFFF;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  .dark-band :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-accent-bright);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--color-obsidian);
+  color: var(--color-ink-on-dark);
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid var(--color-accent-bright);
+}
+
+/* Subtle architectural grid background (pure CSS hairlines, zero bloat) */
+.editorial-grid {
+  background-image:
+    linear-gradient(to right, rgb(17 17 20 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(17 17 20 / 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.editorial-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(246 244 239 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(246 244 239 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Native tabular figures for metrics and indices */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Forced colors support for high-contrast users */
+@media (forced-colors: active) {
+  .status-dot {
+    background-color: CanvasText;
+    border: 1px solid CanvasText;
+  }
+  .hairline-card {
+    border: 1px solid CanvasText;
+  }
+}
