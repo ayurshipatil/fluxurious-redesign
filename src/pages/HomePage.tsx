@@ -14,6 +14,7 @@ import {
 } from '../data/fluxurious';
 import { Reveal, STUDIO_EASE } from '../components/Reveal';
 import { CtaBand } from '../components/CtaBand';
+import { StudioCube } from '../components/StudioCube';
 
 interface HomePageProps {
   onOpenBrief: (service?: string) => void;
@@ -246,21 +247,23 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
       {/* ─── 3. COMPANY INTRO & CORE OFFERINGS (DARK BAND) ─── */}
       <section className="dark-band bg-obsidian text-ink-on-dark border-b border-line-dark">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-end mb-14 lg:mb-16">
-            <div className="lg:col-span-7 space-y-4">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 lg:items-end mb-14 lg:mb-16">
+            <div className="lg:col-span-5 space-y-4">
               <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent-bright">
                 Core Offerings
               </p>
               <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
                 What We Build
               </h2>
-            </div>
-            <div className="lg:col-span-5">
-              <p className="text-[1rem] leading-[1.65] text-ink-on-dark-muted">
+              <p className="text-[1rem] leading-[1.65] text-ink-on-dark-muted max-w-[44ch]">
                 High-performance websites, sleek mobile apps, and reliable
                 backend systems — structured with clear deliverables and direct
                 senior engineering access.
               </p>
+            </div>
+            <div className="lg:col-span-4 hidden lg:block" />
+            <div className="lg:col-span-3 w-full max-w-[300px] lg:max-w-none">
+              <StudioCube />
             </div>
           </Reveal>
 
