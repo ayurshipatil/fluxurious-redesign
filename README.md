@@ -2,11 +2,6 @@
 
 A complete visual and engineering redesign of three core pages of **[fluxurioustech.com](https://www.fluxurioustech.com/)**, combining real-time 3D rendering, shader atmosphere, selective liquid-glass UI optics, and one signature liquid-chrome brand interaction.
 
-## 🚀 Live Demo
-
-Try the live redesign here: [Fluxurious Tech Redesign](https://fluxurious-redesign-lemon.vercel.app)
-
----
 
 ## Creative Architecture & Reference Hierarchy
 
