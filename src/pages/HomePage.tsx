@@ -18,7 +18,6 @@ import { OpticalFallback } from '../components/three/SceneShell';
 import type { PrismAccent } from '../components/three/FluxPrismScene';
 
 const FluxPrismScene = lazy(() => import('../components/three/FluxPrismScene'));
-const StudioCubeScene = lazy(() => import('../components/three/StudioCubeScene'));
 const AtmosphereShader = lazy(() => import('../components/three/AtmosphereShader'));
 
 interface HomePageProps {
@@ -225,33 +224,22 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
       {/* ─── 3. CORE OFFERINGS + INTERACTIVE R3F CUBE ─── */}
       <section className="bg-void border-b border-line">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-end mb-16">
-            <div className="lg:col-span-6 space-y-4">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-end mb-14 lg:mb-16">
+            <div className="lg:col-span-7 space-y-4">
               <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint">
                 Core Offerings
               </p>
               <h2 className="text-[clamp(2.1rem,4.2vw,3.5rem)] font-semibold leading-[1.03] tracking-[-0.035em]">
                 What We Build
               </h2>
-              <p className="text-[1.02rem] leading-[1.68] text-ink-secondary max-w-[46ch]">
+            </div>
+
+            <div className="lg:col-span-5">
+              <p className="text-[1.02rem] leading-[1.68] text-ink-secondary max-w-[48ch]">
                 High-performance websites, sleek mobile apps, and scalable
                 backend systems — structured with clear deliverables and direct
                 senior engineering access.
               </p>
-            </div>
-
-            <div className="lg:col-span-2 hidden lg:block" />
-
-            <div className="lg:col-span-4 w-full">
-              <Suspense
-                fallback={
-                  <div className="optical-frame h-[280px] flex items-center justify-center">
-                    <OpticalFallback accentColor="#4FF0B7" label="Loading 3D" />
-                  </div>
-                }
-              >
-                <StudioCubeScene />
-              </Suspense>
             </div>
           </Reveal>
 
