@@ -10,8 +10,8 @@ import { AboutPage } from './pages/AboutPage';
 import { STUDIO_EASE } from './components/Reveal';
 
 const PAGE_TITLES: Record<string, string> = {
-  '/': 'Fluxurious Tech — Custom Digital Products & MVP Studio',
-  '/services': 'Services — Web, Mobile, AI & UI/UX | Fluxurious Tech',
+  '/': 'Fluxurious Tech — Spatial Product & MVP Engineering Studio',
+  '/services': 'Services — Spatial Capabilities & Sprint Specs | Fluxurious Tech',
   '/about': 'About Us — Creative Tech Studio in Mumbai | Fluxurious Tech',
 };
 
@@ -23,7 +23,7 @@ function AppShell() {
   useEffect(() => {
     document.title =
       PAGE_TITLES[location.pathname] ??
-      'Fluxurious Tech — Custom Digital Products & MVP Studio';
+      'Fluxurious Tech — Spatial Product & MVP Engineering Studio';
 
     if (!location.hash) {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -36,14 +36,14 @@ function AppShell() {
   };
 
   return (
-    <div className="min-h-dvh flex flex-col bg-paper text-ink">
+    <div className="min-h-dvh flex flex-col bg-void text-ink">
       <Header onOpenBrief={openBrief} />
 
       <main className="flex-1">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: STUDIO_EASE }}

@@ -37,13 +37,7 @@ export function ProjectBriefModal({
 
   useEffect(() => {
     if (open) {
-      setProjectType(
-        initialService && PROJECT_TYPES.includes(initialService)
-          ? initialService
-          : initialService
-            ? initialService
-            : PROJECT_TYPES[0],
-      );
+      setProjectType(initialService || PROJECT_TYPES[0]);
       setSubmitted(false);
     }
   }, [open, initialService]);
@@ -93,7 +87,7 @@ export function ProjectBriefModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="absolute inset-0 bg-obsidian/70 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-void/82 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -102,13 +96,13 @@ export function ProjectBriefModal({
             initial={{ opacity: 0, y: 20, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.985 }}
-            transition={{ duration: 0.3, ease: STUDIO_EASE }}
-            className="relative w-full max-w-[640px] max-h-[90dvh] overflow-y-auto bg-paper text-ink border border-line-strong"
+            transition={{ duration: 0.28, ease: STUDIO_EASE }}
+            className="relative w-full max-w-[640px] max-h-[90dvh] overflow-y-auto bg-stage text-ink border border-line-strong"
           >
             {/* Header */}
-            <div className="sticky top-0 z-10 bg-paper border-b border-line px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
+            <div className="sticky top-0 z-10 bg-stage border-b border-line px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.1em] text-accent">
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-mint">
                   Start a Conversation
                 </p>
                 <h2
@@ -132,9 +126,9 @@ export function ProjectBriefModal({
             <div className="px-6 sm:px-8 py-7">
               {submitted ? (
                 <div className="space-y-6 py-4">
-                  <div className="flex items-start gap-4 border-l-2 border-accent pl-5">
+                  <div className="flex items-start gap-4 border-l-2 border-mint pl-5">
                     <CheckCircle2
-                      className="w-6 h-6 text-accent shrink-0 mt-0.5"
+                      className="w-6 h-6 text-mint shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div>
@@ -151,7 +145,7 @@ export function ProjectBriefModal({
                   <div className="flex flex-col sm:flex-row gap-3 pt-2">
                     <a
                       href={mailtoLink}
-                      className="flex-1 inline-flex items-center justify-center gap-2 bg-obsidian text-ink-on-dark px-5 py-3.5 text-[0.92rem] font-medium hover:bg-accent transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-2 bg-ink text-void px-5 py-3.5 text-[0.92rem] font-semibold hover:bg-mint transition-colors"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
                       <span>Send via Email</span>
@@ -160,7 +154,7 @@ export function ProjectBriefModal({
                       href={whatsappSummary}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2 border border-ink px-5 py-3.5 text-[0.92rem] font-medium text-ink hover:bg-tint transition-colors"
+                      className="flex-1 inline-flex items-center justify-center gap-2 border border-line-strong px-5 py-3.5 text-[0.92rem] font-medium text-ink hover:border-iris hover:text-iris transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       <span>Send via WhatsApp</span>
@@ -171,14 +165,14 @@ export function ProjectBriefModal({
                     <button
                       type="button"
                       onClick={() => setSubmitted(false)}
-                      className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-ink-muted hover:text-ink cursor-pointer"
+                      className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-ink-muted hover:text-ink cursor-pointer"
                     >
                       Edit brief
                     </button>
                     <button
                       type="button"
                       onClick={onClose}
-                      className="font-mono text-[0.75rem] uppercase tracking-[0.08em] text-accent hover:text-ink cursor-pointer"
+                      className="font-mono text-[0.72rem] uppercase tracking-[0.08em] text-mint hover:text-ink cursor-pointer"
                     >
                       Done
                     </button>
@@ -190,7 +184,7 @@ export function ProjectBriefModal({
                     <div>
                       <label
                         htmlFor="brief-name"
-                        className="block font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
+                        className="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
                       >
                         Full Name *
                       </label>
@@ -201,13 +195,13 @@ export function ProjectBriefModal({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full bg-surface border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted/70 focus:border-accent"
+                        className="w-full bg-panel border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted focus:border-iris"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="brief-email"
-                        className="block font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
+                        className="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
                       >
                         Email Address *
                       </label>
@@ -218,7 +212,7 @@ export function ProjectBriefModal({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full bg-surface border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted/70 focus:border-accent"
+                        className="w-full bg-panel border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted focus:border-iris"
                       />
                     </div>
                   </div>
@@ -227,7 +221,7 @@ export function ProjectBriefModal({
                     <div>
                       <label
                         htmlFor="brief-phone"
-                        className="block font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
+                        className="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
                       >
                         Phone Number
                       </label>
@@ -237,13 +231,13 @@ export function ProjectBriefModal({
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 00000 00000"
-                        className="w-full bg-surface border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted/70 focus:border-accent"
+                        className="w-full bg-panel border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted focus:border-iris"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="brief-company"
-                        className="block font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
+                        className="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
                       >
                         Company Name
                       </label>
@@ -253,7 +247,7 @@ export function ProjectBriefModal({
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="Optional"
-                        className="w-full bg-surface border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted/70 focus:border-accent"
+                        className="w-full bg-panel border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted focus:border-iris"
                       />
                     </div>
                   </div>
@@ -261,7 +255,7 @@ export function ProjectBriefModal({
                   <div>
                     <label
                       htmlFor="brief-type"
-                      className="block font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
+                      className="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
                     >
                       Project Type
                     </label>
@@ -269,7 +263,7 @@ export function ProjectBriefModal({
                       id="brief-type"
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="w-full bg-surface border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink focus:border-accent"
+                      className="w-full bg-panel border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink focus:border-iris"
                     >
                       {!PROJECT_TYPES.includes(projectType) && (
                         <option value={projectType}>{projectType}</option>
@@ -285,7 +279,7 @@ export function ProjectBriefModal({
                   <div>
                     <label
                       htmlFor="brief-details"
-                      className="block font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
+                      className="block font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-secondary mb-1.5"
                     >
                       Project Details *
                     </label>
@@ -296,7 +290,7 @@ export function ProjectBriefModal({
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
                       placeholder="Share your goals, key features, and target launch window."
-                      className="w-full bg-surface border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted/70 focus:border-accent resize-y"
+                      className="w-full bg-panel border border-line-strong px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-ink-muted focus:border-iris resize-y"
                     />
                   </div>
 
@@ -307,14 +301,14 @@ export function ProjectBriefModal({
                         href={STUDIO_CONTACT.whatsappHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-accent underline underline-offset-4 hover:text-accent-hover"
+                        className="text-mint underline underline-offset-4 hover:text-ink"
                       >
                         WhatsApp us
                       </a>
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 bg-obsidian text-ink-on-dark px-6 py-3 text-[0.92rem] font-medium hover:bg-accent transition-colors active:scale-[0.98] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 bg-ink text-void px-6 py-3 text-[0.92rem] font-semibold hover:bg-mint transition-colors active:scale-[0.98] cursor-pointer"
                     >
                       <span>Prepare Brief</span>
                       <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

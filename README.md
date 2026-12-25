@@ -1,144 +1,72 @@
-# Fluxurious Tech — Website Redesign
+# Fluxurious Tech — Spatial Redesign (React Three Fiber)
 
-A complete visual and frontend redesign of three core pages of **[fluxurioustech.com](https://www.fluxurioustech.com/)**, built as a Swiss-editorial digital product engineering experience using React, Vite, TypeScript, Tailwind CSS v4, Framer Motion, and Lucide React.
-
----
-
-## Redesigned Pages
-
-1. **Homepage (`/`) — Monumental Editorial Showcase**
-   - Above-the-fold asymmetric hero with an interactive live product switcher showcasing authentic shipped builds (`NetWealth India`, `DreamStack`, `Bayside Sports`, `FitZone Gym`).
-   - Clear footnote explaining the `*1-week MVP` sprint distinction alongside the 4-week full-stack roadmap.
-   - Dark obsidian **Core Offerings** band (`Websites`, `Mobile Apps`, `Backend Systems`) with authentic product imagery.
-   - Interactive split-pane **Featured Projects** selector with tags, accurate descriptions, and live demo links.
-   - 6-discipline **What's Under the Hood** capability ledger.
-   - Interactive **4-Week Sprint Roadmap** stepper (`Week 01`–`Week 04`).
-   - **Why Choose Fluxurious Tech** studio standards and typographic **Client Testimonials** (without placeholder `placehold.co` avatars).
-
-2. **Services (`/services`) — Interactive Engineering Specification Index**
-   - Editorial masthead with four studio pillars (`Rapid Delivery`, `Clean Architecture`, `100% IP Ownership`, `Clear Communication`).
-   - Sticky category filter bar (`All 8`, `Development 4`, `Design 1`, `Business 1`, `AI 1`, `Marketing 1`) with shared-element underline motion.
-   - Expandable **specification accordion rows** replacing identical card grids — revealing business outcomes, core stacks, defined deliverables, 5-step sprint workflows, and authentic reference previews.
-   - URL hash deep-linking from footer solution links (e.g. `/services#ui-ux-design`).
-   - **Transparent Sprint Models** band reflecting published FAQ guidance (`Starter Sprint` from `$2,499`, `Pro Full-Stack` at `$4,999`, and `Combined Bundle` savings).
-   - **5-Step Rapid Delivery Method** and filterable **FAQ ledger**.
-
-3. **About Us (`/about`) — Studio Manifesto & Visual Craft Story**
-   - Reimagines the sparsest page on the original site into a visual-editorial manifesto pairing authentic shipped work (`NetWealth India`, `DreamStack`, `Music App`) with verified company facts.
-   - Dark obsidian proof band highlighting verified metrics (`150+` Projects Delivered, `50+` Happy Clients, `7 Days` Average Delivery, `24/7` Support Available).
-   - Honest studio story anchored in **Thane, Mumbai Metro, India · IST (UTC+5:30)**, studio standards, working philosophy, discipline showcase, audience matrix, and direct contact sheet.
+A complete redesign of three core pages of **[fluxurioustech.com](https://www.fluxurioustech.com/)**, built under the **Obsidian Optics** creative direction and powered by **React Three Fiber v9**, **Drei v10**, **Three.js**, **Framer Motion**, **TypeScript**, and **Tailwind CSS v4**.
 
 ---
 
-## Phase 1 — Live Website Audit Findings
+## Creative Direction: Obsidian Optics
 
-| Area | Original Site Weakness | Redesign Solution |
-| :--- | :--- | :--- |
-| **Visual Language** | Heavy dark-purple neon glassmorphism, generic stock Storyset cartoons, glowing pills | Warm alabaster (`#F6F4EF`) & obsidian (`#111114`) Swiss-editorial canvas with calibrated studio iris (`#6418C3`) accent |
-| **Typography** | Stretched `Syne` display clipping on `/pricing`; faint contrast subtitle on `/contact` | `Space Grotesk` + `Plus Jakarta Sans` + `JetBrains Mono` with fluid `clamp()` sizing and WCAG AA/AAA contrast |
-| **Scroll Reveals** | Aggressive `opacity: 0` / unmounting on scroll (`once: false` behavior) hiding cards | Reliable `viewport={{ once: true, amount: 0.12 }}` reveals with `MotionConfig reducedMotion="user"` |
-| **Credibility** | `placehold.co` initial avatars on testimonials; duplicate `Student Dashboard` description; unexplained `1 Week*` asterisk | Refined typographic quote layout; accurate project descriptions verified against live screenshots; clear `*` footnote |
-| **Navigation & Mobile** | Floating `Ask FluxBot` overlapping mobile hero CTA; footer solution links all identical | Clean sticky header with responsive drawer, zero floating overlaps, deep-linked `/services#<id>` footer links |
-| **Pricing Clarity** | Services FAQ quoted `$2,499` / `$4,999` while `/pricing` showed only `"Custom Scope"` | Unified sprint investment band on `/services` transparently citing published FAQ guidance |
-| **Media Weight** | Unoptimized PNG screenshots up to `4.1 MB` (`work-gym.png`) and `1.6 MB` (`work-bayside.png`) | Authentic screenshots optimized to `1.79 MB` total across all 10 assets |
+Inspired by [pmndrs/react-three-fiber](https://github.com/pmndrs/react-three-fiber), [Drei](https://github.com/pmndrs/drei), and the [PMNDRS examples gallery](https://pmndrs.github.io/examples/), every 3D scene serves the brand identity and engineering disciplines of Fluxurious Tech:
+
+- **Palette**: Deep obsidian void (`#06060A`), stage (`#0B0B12`), elevated panel (`#12121B`), warm alabaster ink (`#F5F3EE`), electric iris (`#B87CFF`), and mint (`#4FF0B7`).
+- **Lighting**: Zero external HDR fetches — every scene uses baked procedural `<Environment resolution={256} frames={1}>` with `<Lightformer>` studio softboxes.
+- **Typography**: `Space Grotesk` (display headings), `Plus Jakarta Sans` (body prose), and `JetBrains Mono` (telemetry, indices, tech stacks).
 
 ---
 
-## Creative Direction & Design System
+## Three Redesigned Pages & 3D Experiences
 
-- **Color System**
-  - Paper canvas: `#F6F4EF` · Elevated surface: `#FFFFFF` · Warm tint: `#ECE8DF`
-  - Obsidian anchor bands & footer: `#111114` · Soft obsidian: `#1B1B20`
-  - Studio Iris accent (on light, >7:1 contrast): `#6418C3` · Bright Iris (on dark, >8:1 contrast): `#C892FF`
-  - Hairline rules: `#D4D0C7` (light) / `#2C2C34` (dark)
-- **Typography**: `Space Grotesk` (headings), `Plus Jakarta Sans` (body), `JetBrains Mono` (indices, metadata, stacks)
-- **Motion**: Restrained architectural easing `[0.22, 1, 0.36, 1]`, compositor-only properties (`transform`, `opacity`), full `prefers-reduced-motion` compliance
-- **Accessibility**: Semantic landmarks, skip link, single `<h1>` per page, keyboard-accessible tabs/accordions/dialog, visible `:focus-visible` outlines, forced-colors support, unique route `<title>` updates
+1. **Homepage (`/`)**
+   - **`FluxPrismScene`**: Full-bleed optical refractive glass diamond centerpiece (`MeshTransmissionMaterial` + brushed obsidian core + counter-rotating gyroscope rings + instanced coordinate constellation) with mouse parallax, scroll choreography, and live **Iris / Mint / Chrome** finish controls.
+   - **`StudioCubeScene`**: Upgraded interactive R3F cube inside **Core Offerings** with drag-to-rotate `PresentationControls`, `ContactShadows`, and live **Mint (`#4FF0B7`) / Iris (`#B87CFF`)** finishes.
+   - Authentic shipped **Featured Projects** switcher, 6-capability **Under the Hood** ledger, interactive **4-Week Sprint Roadmap**, studio standards, and typographic testimonials.
+
+2. **Services (`/services`)**
+   - **`ServiceArtifactScene`**: Sticky spatial split-screen stage featuring **8 unique drag-to-inspect procedural 3D sculptures**, one for each real service (`UI/UX Design`, `Frontend Development`, `Backend & Database Systems`, `Mobile App Development`, `Full Stack & Cloud Deployment`, `E-Commerce & Payment Engines`, `AI Agents & Smart Chatbots`, `SEO & Organic Growth`).
+   - Category filter bar, URL hash deep-linking (`/services#ui-ux-design`), authentic uncropped reference previews, transparent FAQ-backed sprint tiers (`$2,499` Starter / `$4,999` Pro Full-Stack / Custom Bundles), 5-step delivery method, and filterable FAQ ledger.
+
+3. **About Us (`/about`)**
+   - **`StudioOrbitScene`**: Central obsidian diamond monolith encircled by **5 tilted precision orbital rings** interactively linked to Fluxurious Tech's 5-step sprint rhythm (`01 Discovery & Scope` → `05 Launch & Handover`).
+   - Verified studio metrics (`150+` Projects Delivered, `50+` Happy Clients, `7 Days` Average Delivery, `24/7` Support Available), Thane/Mumbai studio background, working philosophy, uncropped craft gallery, partner matrix, and direct contact sheet.
+
+---
+
+## Performance & Resilience
+
+- **Lazy-Loaded 3D Chunks**: All four R3F scenes load asynchronously via `React.lazy` + `Suspense`; `three`, `@react-three/fiber`/`drei`, and `framer-motion`/`motion` are split into cached vendor chunks via `vite.config.ts`.
+- **Offscreen GPU Pause**: `IntersectionObserver` switches `<Canvas frameloop>` to `"never"` when scrolled offscreen.
+- **Fault Tolerance**: `WebGLErrorBoundary` + `webglcontextlost` recovery + WebGL capability detection gracefully degrade to crisp geometric SVG fallbacks.
+- **Accessibility**: `prefers-reduced-motion` support across CSS, Framer Motion, and R3F scenes, semantic landmarks, skip link, keyboard navigation, and WCAG AA/AAA contrast.
 
 ---
 
 ## Tech Stack
 
-- **Framework**: React 19 + TypeScript 5.7
-- **Build Tool**: Vite 6
-- **Styling**: Tailwind CSS v4 (`@tailwindcss/vite`)
-- **Routing**: React Router v7
-- **Animation**: Framer Motion 12
-- **Icons**: Lucide React
-
----
-
-## Project Structure
-
-```text
-fluxurious-redesign/
-├── public/
-│   ├── assets/              # Optimized authentic Fluxurious Tech product screenshots & logo
-│   └── favicon.svg          # Geometric diamond-O SVG favicon
-├── src/
-│   ├── components/
-│   │   ├── BrandMark.tsx    # Vector wordmark (light & dark tones)
-│   │   ├── CtaBand.tsx      # Shared obsidian conversion section
-│   │   ├── Footer.tsx       # Studio footer with deep links & authentic contact details
-│   │   ├── Header.tsx       # Sticky header + accessible mobile drawer
-│   │   ├── ProjectBriefModal.tsx  # Validated inquiry dialog with email & WhatsApp handoff
-│   │   └── Reveal.tsx       # Scroll reveal wrapper (once: true)
-│   ├── data/
-│   │   └── fluxurious.ts    # All verified company copy, projects, services, roadmap & FAQs
-│   ├── pages/
-│   │   ├── HomePage.tsx
-│   │   ├── ServicesPage.tsx
-│   │   └── AboutPage.tsx
-│   ├── App.tsx              # Router, route titles, page transitions & modal state
-│   ├── index.css            # Tailwind v4 design tokens, accessibility & grid utilities
-│   └── main.tsx
-├── index.html
-├── package.json
-├── tsconfig.json
-├── vercel.json              # SPA rewrite rule for client-side routing on Vercel
-└── vite.config.ts
-```
+- **React 19** + **TypeScript 5.7** + **Vite 6**
+- **Three.js 0.188** + **@react-three/fiber 9** + **@react-three/drei 10**
+- **Framer Motion 12** + **Motion 15** + **Lucide React**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **React Router v7**
 
 ---
 
 ## Local Development
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
 npm run dev
-
-# Type-check and build for production
 npm run build
-
-# Preview production build locally
 npm run preview
 ```
 
 ---
 
-## Deploying to Vercel
+## Vercel Deployment
 
-This repository includes `vercel.json` with SPA fallback rewrites so direct visits to `/services` and `/about` resolve cleanly.
-
-1. Push the repository to GitHub.
-2. Import the repository in [Vercel](https://vercel.com/new).
-3. Keep the detected defaults:
-   - **Framework Preset**: `Vite`
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-4. Click **Deploy**.
-
-Alternatively, deploy directly with the Vercel CLI:
-
-```bash
-npx vercel --prod
-```
+`vercel.json` is preconfigured with SPA fallback rewrites so direct visits to `/services` and `/about` work cleanly. Import the repository at [vercel.com/new](https://vercel.com/new) with defaults (`npm run build` / `dist`), or run `npx vercel --prod`.
 
 ---
 
 ## Factual Integrity
 
-All company information, services, timelines, stats, testimonials, contact details (`fluxurioustech@gmail.com`, `+91 8591903004`, `Thane, Mumbai Metro, India`), and project screenshots are sourced directly from the live [fluxurioustech.com](https://www.fluxurioustech.com/) website. No team members, clients, metrics, or achievements were fabricated.
+All company information, services, timelines, stats, testimonials, contact details (`fluxurioustech@gmail.com`, `+91 8591903004`, `Thane, Mumbai Metro, India`), and product screenshots are sourced directly from [fluxurioustech.com](https://www.fluxurioustech.com/).

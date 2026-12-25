@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Minus, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Minus, Plus } from 'lucide-react';
 import {
   DELIVERY_METHOD,
   FAQ_CATEGORIES,
@@ -14,6 +14,10 @@ import {
 } from '../data/fluxurious';
 import { Reveal, STUDIO_EASE } from '../components/Reveal';
 import { CtaBand } from '../components/CtaBand';
+import { OpticalFallback } from '../components/three/SceneShell';
+import type { ServiceId } from '../components/three/ServiceArtifactScene';
+
+const ServiceArtifactScene = lazy(() => import('../components/three/ServiceArtifactScene'));
 
 interface ServicesPageProps {
   onOpenBrief: (service?: string) => void;
@@ -22,7 +26,7 @@ interface ServicesPageProps {
 export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
   const { hash } = useLocation();
   const [selectedCategory, setSelectedCategory] = useState<ServiceCategory>('All');
-  const [expandedServiceId, setExpandedServiceId] = useState<string>(SERVICES[0].id);
+  const [activeServiceId, setActiveServiceId] = useState<string>(SERVICES[0].id);
   const [faqCategory, setFaqCategory] = useState<FaqCategory>('All');
   const [openFaqId, setOpenFaqId] = useState<string>(SERVICE_FAQS[0].id);
 
@@ -33,9 +37,9 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
     const matched = SERVICES.find((s) => s.id === targetId);
     if (matched) {
       setSelectedCategory('All');
-      setExpandedServiceId(matched.id);
+      setActiveServiceId(matched.id);
       requestAnimationFrame(() => {
-        document.getElementById(matched.id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.getElementById('spatial-stage')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     }
   }, [hash]);
@@ -44,6 +48,9 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
     selectedCategory === 'All'
       ? SERVICES
       : SERVICES.filter((service) => service.category === selectedCategory);
+
+  const activeService =
+    SERVICES.find((s) => s.id === activeServiceId) ?? filteredServices[0] ?? SERVICES[0];
 
   const filteredFaqs =
     faqCategory === 'All'
@@ -56,29 +63,33 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
       : SERVICES.filter((s) => s.category === category).length;
 
   return (
-    <div className="bg-paper text-ink">
+    <div className="bg-void text-ink">
       {/* ─── 1. PAGE MASTHEAD ─── */}
-      <section className="editorial-grid border-b border-line">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-14 pb-16 sm:pt-20 sm:pb-20">
+      <section className="relative spatial-grid border-b border-line overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 spatial-vignette opacity-70"
+        />
+        <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 pt-14 pb-16 sm:pt-20 sm:pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-end">
             <div className="lg:col-span-8 space-y-5">
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, ease: STUDIO_EASE }}
-                className="inline-flex items-center gap-2.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent"
+                className="inline-flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint"
               >
-                <span className="w-6 h-[1.5px] bg-accent inline-block" aria-hidden="true" />
-                Services &amp; Engineering Specs
+                <span className="w-7 h-[1.5px] bg-mint inline-block" aria-hidden="true" />
+                Spatial Capabilities &amp; Specs
               </motion.p>
 
               <motion.h1
                 id="main-heading"
                 tabIndex={-1}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.05, ease: STUDIO_EASE }}
-                className="text-[clamp(2.5rem,5.4vw,4.5rem)] font-semibold leading-[1.0] tracking-[-0.04em] outline-none"
+                className="text-[clamp(2.6rem,5.6vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.04em] outline-none"
               >
                 Everything You Need to Launch
               </motion.h1>
@@ -89,9 +100,9 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
                 transition={{ duration: 0.6, delay: 0.14, ease: STUDIO_EASE }}
                 className="text-[1.08rem] leading-[1.65] text-ink-secondary max-w-[54ch]"
               >
-                From design to deployment, our services are built to bring your
-                ideas to life with clarity and care. Every deliverable, tech
-                stack, and sprint milestone is clearly defined upfront.
+                Select or hover any engineering discipline below to inspect its
+                interactive 3D spatial representation, tech stack, deliverables,
+                and 5-step sprint workflow.
               </motion.p>
             </div>
 
@@ -104,25 +115,24 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBrief()}
-                className="w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 bg-obsidian text-ink-on-dark px-6 py-4 text-[0.95rem] font-medium hover:bg-accent transition-colors active:scale-[0.98] cursor-pointer"
+                className="w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 bg-ink text-void px-6 py-4 text-[0.95rem] font-semibold hover:bg-mint transition-colors active:scale-[0.98] cursor-pointer"
               >
                 <span>Start Your Project</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <a
-                href="#service-index"
-                className="w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 border border-line-strong bg-paper/80 px-6 py-4 text-[0.95rem] font-medium text-ink hover:border-obsidian hover:bg-surface transition-colors"
+                href="#spatial-stage"
+                className="w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 text-[0.95rem] font-medium text-ink hover:border-iris hover:text-iris transition-colors"
               >
-                <span>Browse 8 Capabilities</span>
+                <span>Inspect 8 Disciplines</span>
               </a>
             </motion.div>
           </div>
 
-          {/* 4 Studio Pillars */}
           <div className="mt-14 pt-8 border-t border-line grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {SERVICE_PILLARS.map((pillar) => (
               <div key={pillar.index} className="space-y-2">
-                <span className="font-mono text-[0.7rem] text-accent tabular-nums">
+                <span className="font-mono text-[0.7rem] text-iris tabular-nums">
                   {pillar.index}
                 </span>
                 <h2 className="text-[1.08rem] font-semibold tracking-[-0.015em] text-ink">
@@ -137,29 +147,14 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
         </div>
       </section>
 
-      {/* ─── 2. INTERACTIVE SERVICE INDEX (EDITORIAL ACCORDION) ─── */}
-      <section id="service-index" className="border-b border-line bg-paper scroll-mt-[72px]">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
-          <Reveal className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
-            <div className="space-y-3">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
-                Tailored Engineering &amp; Design
-              </p>
-              <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
-                Build, Launch &amp; Scale
-              </h2>
-            </div>
-            <p className="text-[0.95rem] text-ink-secondary max-w-[44ch]">
-              Select any capability below to inspect deliverables, outcomes,
-              technology stack, and the 5-step sprint workflow.
-            </p>
-          </Reveal>
-
-          {/* Filter Bar */}
+      {/* ─── 2. SPATIAL SPLIT STAGE (8 BESPOKE 3D ARTIFACTS) ─── */}
+      <section id="spatial-stage" className="border-b border-line bg-void scroll-mt-[74px]">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
+          {/* Category Filter Strip */}
           <div
             role="tablist"
             aria-label="Filter services by category"
-            className="flex items-center gap-1 overflow-x-auto border-b border-line pb-0 mb-0"
+            className="flex items-center gap-1 overflow-x-auto no-scrollbar border-b border-line mb-12"
           >
             {SERVICE_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
@@ -175,8 +170,8 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
                       category === 'All'
                         ? SERVICES
                         : SERVICES.filter((s) => s.category === category);
-                    if (nextList.length > 0 && !nextList.some((s) => s.id === expandedServiceId)) {
-                      setExpandedServiceId(nextList[0].id);
+                    if (nextList.length > 0 && !nextList.some((s) => s.id === activeServiceId)) {
+                      setActiveServiceId(nextList[0].id);
                     }
                   }}
                   className={`relative shrink-0 inline-flex items-center gap-2 px-4 py-3.5 text-[0.9rem] font-medium transition-colors cursor-pointer ${
@@ -184,14 +179,14 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
                   }`}
                 >
                   <span>{category}</span>
-                  <span className="font-mono text-[0.7rem] tabular-nums opacity-70">
+                  <span className="font-mono text-[0.68rem] tabular-nums opacity-70">
                     {categoryCount(category)}
                   </span>
                   {active && (
                     <motion.span
                       layoutId="services-filter-line"
                       transition={{ duration: 0.3, ease: STUDIO_EASE }}
-                      className="absolute inset-x-0 bottom-0 h-[2.5px] bg-accent"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-mint"
                       aria-hidden="true"
                     />
                   )}
@@ -200,213 +195,221 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
             })}
           </div>
 
-          {/* Specification Rows */}
-          <div className="divide-y divide-line border-b border-line">
-            {filteredServices.map((service) => {
-              const isOpen = expandedServiceId === service.id;
-              return (
-                <article
-                  key={service.id}
-                  id={service.id}
-                  className={`scroll-mt-[96px] transition-colors ${
-                    isOpen ? 'bg-surface' : 'bg-paper hover:bg-tint/45'
-                  }`}
-                >
+          {/* Split-Screen Editorial Index + Sticky 3D Stage */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Interactive Index */}
+            <div className="lg:col-span-5 border-t border-line divide-y divide-line">
+              {filteredServices.map((service) => {
+                const isActive = activeService.id === service.id;
+                return (
                   <button
+                    key={service.id}
+                    id={service.id}
                     type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`panel-${service.id}`}
-                    onClick={() =>
-                      setExpandedServiceId(isOpen ? '' : service.id)
-                    }
-                    className="w-full text-left px-3 sm:px-6 py-6 sm:py-7 grid grid-cols-12 gap-4 items-center cursor-pointer"
+                    aria-pressed={isActive}
+                    onMouseEnter={() => setActiveServiceId(service.id)}
+                    onFocus={() => setActiveServiceId(service.id)}
+                    onClick={() => setActiveServiceId(service.id)}
+                    className={`w-full text-left px-4 py-5 flex items-center justify-between gap-4 transition-all cursor-pointer scroll-mt-[100px] ${
+                      isActive
+                        ? 'bg-panel border-l-2 border-l-mint'
+                        : 'bg-transparent hover:bg-stage border-l-2 border-l-transparent'
+                    }`}
                   >
-                    <span className="col-span-2 sm:col-span-1 font-mono text-[0.78rem] text-accent tabular-nums">
-                      {service.index}
-                    </span>
+                    <div className="flex items-baseline gap-4 min-w-0">
+                      <span
+                        className={`font-mono text-[0.74rem] tabular-nums shrink-0 ${
+                          isActive ? 'text-mint' : 'text-iris'
+                        }`}
+                      >
+                        {service.index}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="block font-[family-name:var(--font-display)] text-[1.18rem] sm:text-[1.3rem] font-semibold tracking-[-0.02em] text-ink truncate">
+                          {service.name}
+                        </span>
+                        <span className="block font-mono text-[0.68rem] uppercase tracking-[0.06em] text-ink-muted mt-1">
+                          {service.category} · {service.timeline}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowRight
+                      className={`w-4 h-4 shrink-0 transition-transform ${
+                        isActive ? 'text-mint translate-x-0.5' : 'text-ink-muted'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </div>
 
-                    <div className="col-span-8 sm:col-span-5 lg:col-span-5">
-                      <h3 className="font-[family-name:var(--font-display)] text-[1.25rem] sm:text-[1.45rem] font-semibold tracking-[-0.02em] text-ink">
-                        {service.name}
-                      </h3>
-                      <p className="sm:hidden font-mono text-[0.68rem] uppercase tracking-[0.06em] text-ink-muted mt-1">
-                        {service.category} · {service.timeline}
+            {/* Right Sticky Spatial Detail Panel */}
+            <div className="lg:col-span-7 lg:sticky lg:top-[96px] space-y-6">
+              <Suspense
+                fallback={
+                  <div className="optical-frame h-[300px] bg-stage flex items-center justify-center">
+                    <OpticalFallback accentColor="#B87CFF" label="Loading 3D Artifact" />
+                  </div>
+                }
+              >
+                <ServiceArtifactScene
+                  serviceId={activeService.id as ServiceId}
+                  label={activeService.name}
+                />
+              </Suspense>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.24, ease: STUDIO_EASE }}
+                  className="optical-frame bg-stage p-6 sm:p-8 space-y-6"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-[0.72rem] text-mint tabular-nums">
+                        {activeService.index}
+                      </span>
+                      <span className="font-mono text-[0.66rem] uppercase tracking-[0.08em] border border-line px-2.5 py-1 text-iris">
+                        {activeService.tag}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[0.74rem] text-ink-muted">
+                      Sprint: {activeService.timeline}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h2 className="text-[1.65rem] sm:text-[1.95rem] font-semibold tracking-[-0.025em] text-ink">
+                      {activeService.name}
+                    </h2>
+                    <p className="mt-3 text-[0.98rem] leading-[1.68] text-ink-secondary">
+                      {activeService.summary}
+                    </p>
+                  </div>
+
+                  <div className="border-l-2 border-mint pl-4">
+                    <p className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-mint">
+                      Business Outcome
+                    </p>
+                    <p className="text-[0.93rem] leading-[1.6] text-ink mt-1">
+                      {activeService.outcome}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-1">
+                    <div>
+                      <p className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-ink-muted mb-2">
+                        Defined Deliverable
+                      </p>
+                      <p className="text-[0.92rem] font-medium text-ink leading-relaxed">
+                        {activeService.deliverable}
                       </p>
                     </div>
-
-                    <div className="hidden sm:flex sm:col-span-3 lg:col-span-3 items-center gap-2">
-                      <span className="font-mono text-[0.68rem] uppercase tracking-[0.06em] border border-line px-2.5 py-1 text-ink-secondary">
-                        {service.category}
-                      </span>
-                      <span className="hidden lg:inline-block font-mono text-[0.68rem] uppercase tracking-[0.06em] text-ink-muted">
-                        {service.tag}
-                      </span>
+                    <div>
+                      <p className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-ink-muted mb-2">
+                        Core Stack
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {activeService.techStack.map((tech) => (
+                          <span
+                            key={tech}
+                            className="font-mono text-[0.68rem] bg-panel border border-line px-2.5 py-1 text-ink-secondary"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
                     </div>
+                  </div>
 
-                    <div className="hidden sm:block sm:col-span-2 lg:col-span-2 font-mono text-[0.8rem] text-ink-secondary tabular-nums">
-                      {service.timeline}
+                  <div>
+                    <p className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-ink-muted mb-3">
+                      Sprint Workflow (5 Steps)
+                    </p>
+                    <ol className="divide-y divide-line border-t border-b border-line">
+                      {activeService.workflow.map((step, i) => (
+                        <li
+                          key={step}
+                          className="py-2.5 flex items-baseline gap-4 text-[0.9rem]"
+                        >
+                          <span className="font-mono text-[0.68rem] text-iris tabular-nums">
+                            0{i + 1}
+                          </span>
+                          <span className="text-ink">{step}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  {/* Authentic Reference Preview */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center pt-2 border-t border-line">
+                    <div
+                      className={`sm:col-span-5 border border-line overflow-hidden flex items-center justify-center bg-void ${
+                        activeService.previewKind === 'mobile'
+                          ? 'aspect-[4/3] p-3'
+                          : 'aspect-[16/10] p-1.5'
+                      }`}
+                    >
+                      {activeService.previewKind === 'mobile' ? (
+                        <img
+                          src={activeService.previewImage}
+                          alt={activeService.previewAlt}
+                          loading="lazy"
+                          className="h-[92%] w-auto object-contain"
+                        />
+                      ) : (
+                        <img
+                          src={activeService.previewImage}
+                          alt={activeService.previewAlt}
+                          loading="lazy"
+                          className="w-full h-full object-contain"
+                        />
+                      )}
                     </div>
-
-                    <div className="col-span-2 sm:col-span-1 flex justify-end">
-                      <span
-                        className={`w-9 h-9 inline-flex items-center justify-center border transition-colors ${
-                          isOpen
-                            ? 'border-obsidian bg-obsidian text-ink-on-dark'
-                            : 'border-line text-ink'
-                        }`}
-                        aria-hidden="true"
+                    <div className="sm:col-span-7 flex flex-col gap-3">
+                      <p className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-ink-muted">
+                        Shipped Reference: {activeService.previewAlt}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => onOpenBrief(activeService.name)}
+                        className="inline-flex items-center justify-center gap-2 bg-ink text-void px-6 py-3.5 text-[0.9rem] font-semibold hover:bg-mint transition-colors active:scale-[0.98] cursor-pointer self-start"
                       >
-                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                      </span>
+                        <span>Start This Project</span>
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
                     </div>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={`panel-${service.id}`}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.32, ease: STUDIO_EASE }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-4 sm:px-6 pb-8 sm:pb-10 pt-2 border-t border-line/70 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-                          {/* Specification Column */}
-                          <div className="lg:col-span-7 space-y-6 pt-4">
-                            <p className="text-[1rem] leading-[1.68] text-ink-secondary max-w-[60ch]">
-                              {service.summary}
-                            </p>
-
-                            <div className="border-l-2 border-accent pl-4">
-                              <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-accent">
-                                Business Outcome
-                              </p>
-                              <p className="text-[0.94rem] leading-[1.6] text-ink mt-1">
-                                {service.outcome}
-                              </p>
-                            </div>
-
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-                              <div>
-                                <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted mb-2.5">
-                                  Defined Deliverable
-                                </p>
-                                <p className="text-[0.92rem] font-medium text-ink leading-relaxed">
-                                  {service.deliverable}
-                                </p>
-                              </div>
-
-                              <div>
-                                <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted mb-2.5">
-                                  Core Stack
-                                </p>
-                                <div className="flex flex-wrap gap-1.5">
-                                  {service.techStack.map((tech) => (
-                                    <span
-                                      key={tech}
-                                      className="font-mono text-[0.7rem] bg-tint px-2.5 py-1 text-ink"
-                                    >
-                                      {tech}
-                                    </span>
-                                  ))}
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className="pt-2">
-                              <p className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-muted mb-3">
-                                Sprint Workflow (5 Steps)
-                              </p>
-                              <ol className="divide-y divide-line border-t border-b border-line">
-                                {service.workflow.map((step, i) => (
-                                  <li
-                                    key={step}
-                                    className="py-2.5 flex items-baseline gap-4 text-[0.9rem]"
-                                  >
-                                    <span className="font-mono text-[0.7rem] text-accent tabular-nums">
-                                      0{i + 1}
-                                    </span>
-                                    <span className="text-ink">{step}</span>
-                                  </li>
-                                ))}
-                              </ol>
-                            </div>
-
-                            <div className="pt-2 flex flex-wrap items-center gap-4">
-                              <button
-                                type="button"
-                                onClick={() => onOpenBrief(service.name)}
-                                className="inline-flex items-center gap-2 bg-obsidian text-ink-on-dark px-6 py-3 text-[0.9rem] font-medium hover:bg-accent transition-colors active:scale-[0.98] cursor-pointer"
-                              >
-                                <span>Start This Project</span>
-                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                              </button>
-                              <span className="font-mono text-[0.74rem] text-ink-muted">
-                                Estimated sprint: {service.timeline}
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Visual Column */}
-                          <div className="lg:col-span-5 pt-4">
-                            <div
-                              className={`border border-line overflow-hidden flex items-center justify-center ${
-                                service.previewKind === 'mobile'
-                                  ? 'bg-obsidian aspect-[4/3] p-4'
-                                  : 'bg-tint aspect-[16/10] p-2'
-                              }`}
-                            >
-                              {service.previewKind === 'mobile' ? (
-                                <img
-                                  src={service.previewImage}
-                                  alt={service.previewAlt}
-                                  loading="lazy"
-                                  className="h-[92%] w-auto object-contain"
-                                />
-                              ) : (
-                                <img
-                                  src={service.previewImage}
-                                  alt={service.previewAlt}
-                                  loading="lazy"
-                                  className="w-full h-full object-contain"
-                                />
-                              )}
-                            </div>
-                            <p className="mt-2.5 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-ink-muted">
-                              Reference work — {service.previewAlt}
-                            </p>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </article>
-              );
-            })}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ─── 3. SPRINT TIERS (DARK BAND — VERIFIED FROM PUBLISHED FAQ & PRICING) ─── */}
-      <section className="dark-band bg-obsidian text-ink-on-dark border-b border-line-dark">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
+      {/* ─── 3. SPRINT TIERS ─── */}
+      <section className="bg-stage border-b border-line">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-end mb-14">
             <div className="lg:col-span-7 space-y-4">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent-bright">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint">
                 Transparent Sprint Models
               </p>
-              <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+              <h2 className="text-[clamp(2rem,3.6vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
                 Scoped upfront. Zero hidden fees.
               </h2>
             </div>
-            <p className="lg:col-span-5 text-[0.96rem] leading-[1.65] text-ink-on-dark-muted">
+            <p className="lg:col-span-5 text-[0.96rem] leading-[1.65] text-ink-secondary">
               Indicative guidance published in Fluxurious Tech&apos;s services
               FAQ. Final scope and fixed milestones are locked before kickoff.
             </p>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-line-dark">
+          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-line">
             {[
               {
                 label: 'Starter Sprint',
@@ -448,35 +451,32 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
             ].map((tier) => (
               <div
                 key={tier.label}
-                className={`border-r border-b border-line-dark p-7 sm:p-9 flex flex-col justify-between gap-8 ${
-                  tier.featured ? 'bg-obsidian-soft' : 'bg-obsidian'
+                className={`border-r border-b border-line p-7 sm:p-9 flex flex-col justify-between gap-8 ${
+                  tier.featured ? 'bg-panel-elevated' : 'bg-void/60'
                 }`}
               >
                 <div className="space-y-5">
                   <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-accent-bright">
+                    <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-iris">
                       {tier.label}
                     </p>
-                    <span className="font-mono text-[0.68rem] text-ink-on-dark-muted">
+                    <span className="font-mono text-[0.68rem] text-ink-muted">
                       {tier.turnaround}
                     </span>
                   </div>
-                  <p className="font-[family-name:var(--font-display)] text-[2.1rem] font-semibold tracking-[-0.03em] text-ink-on-dark tabular-nums">
+                  <p className="font-[family-name:var(--font-display)] text-[2.2rem] font-semibold tracking-[-0.03em] text-ink tabular-nums">
                     {tier.price}
                   </p>
-                  <p className="text-[0.94rem] leading-[1.6] text-ink-on-dark-muted">
+                  <p className="text-[0.94rem] leading-[1.6] text-ink-secondary">
                     {tier.summary}
                   </p>
-                  <ul className="space-y-2.5 pt-3 border-t border-line-dark">
+                  <ul className="space-y-2.5 pt-3 border-t border-line">
                     {tier.features.map((feat) => (
                       <li
                         key={feat}
-                        className="flex items-center gap-2.5 text-[0.88rem] text-ink-on-dark"
+                        className="flex items-center gap-2.5 text-[0.88rem] text-ink"
                       >
-                        <Check
-                          className="w-4 h-4 text-accent-bright shrink-0"
-                          aria-hidden="true"
-                        />
+                        <Check className="w-4 h-4 text-mint shrink-0" aria-hidden="true" />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -486,10 +486,10 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
                 <button
                   type="button"
                   onClick={() => onOpenBrief(tier.label)}
-                  className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-[0.9rem] font-medium transition-colors cursor-pointer ${
+                  className={`w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-[0.9rem] font-semibold transition-colors cursor-pointer ${
                     tier.featured
-                      ? 'bg-paper text-obsidian hover:bg-accent-bright'
-                      : 'border border-line-dark text-ink-on-dark hover:border-accent-bright hover:text-accent-bright'
+                      ? 'bg-ink text-void hover:bg-mint'
+                      : 'border border-line-strong text-ink hover:border-iris hover:text-iris'
                   }`}
                 >
                   <span>Request {tier.label}</span>
@@ -502,10 +502,10 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
       </section>
 
       {/* ─── 4. 5-STEP RAPID DELIVERY METHOD ─── */}
-      <section className="border-b border-line bg-tint/45">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
+      <section className="border-b border-line bg-void spatial-grid">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
           <Reveal className="space-y-4 mb-14">
-            <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-iris">
               How We Execute
             </p>
             <h2 className="text-[clamp(1.9rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
@@ -517,10 +517,10 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
             {DELIVERY_METHOD.map((phase, idx) => (
               <Reveal
                 key={phase.step}
-                delay={idx * 0.05}
-                className="border-r border-b border-line bg-paper p-6 sm:p-7 flex flex-col gap-4"
+                delay={idx * 0.04}
+                className="border-r border-b border-line bg-void/90 p-6 sm:p-7 flex flex-col gap-4"
               >
-                <span className="font-mono text-[0.78rem] font-medium text-accent tabular-nums">
+                <span className="font-mono text-[0.76rem] font-medium text-mint tabular-nums">
                   {phase.step}
                 </span>
                 <h3 className="font-[family-name:var(--font-display)] text-[1.15rem] font-semibold tracking-[-0.015em] text-ink">
@@ -536,19 +536,19 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
       </section>
 
       {/* ─── 5. FAQ LEDGER ─── */}
-      <section className="bg-paper">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
+      <section className="bg-void">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             <div className="lg:col-span-4 space-y-5">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint">
                 Frequently Asked Questions
               </p>
               <h2 className="text-[clamp(1.9rem,3.4vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
                 Clear answers before we start
               </h2>
               <p className="text-[0.95rem] leading-[1.65] text-ink-secondary">
-                Filter by topic to quickly confirm delivery timelines, code
-                ownership, tech stack, and sprint pricing.
+                Filter by topic to confirm delivery timelines, code ownership,
+                tech stack, and sprint pricing.
               </p>
 
               <div
@@ -565,10 +565,10 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setFaqCategory(category)}
-                      className={`px-3 py-2 font-mono text-[0.7rem] uppercase tracking-[0.06em] border transition-colors cursor-pointer ${
+                      className={`px-3 py-2 font-mono text-[0.68rem] uppercase tracking-[0.06em] border transition-colors cursor-pointer ${
                         active
-                          ? 'bg-obsidian text-ink-on-dark border-obsidian'
-                          : 'bg-paper text-ink-secondary border-line hover:border-ink'
+                          ? 'bg-ink text-void border-ink'
+                          : 'bg-transparent text-ink-secondary border-line hover:border-iris'
                       }`}
                     >
                       {category}
@@ -591,11 +591,11 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
                         onClick={() => setOpenFaqId(open ? '' : faq.id)}
                         className="w-full py-5 sm:py-6 flex items-start justify-between gap-6 text-left cursor-pointer group"
                       >
-                        <span className="font-[family-name:var(--font-display)] text-[1.1rem] sm:text-[1.2rem] font-medium tracking-[-0.015em] text-ink group-hover:text-accent transition-colors">
+                        <span className="font-[family-name:var(--font-display)] text-[1.1rem] sm:text-[1.2rem] font-medium tracking-[-0.015em] text-ink group-hover:text-mint transition-colors">
                           {faq.question}
                         </span>
                         <span
-                          className="shrink-0 mt-1 text-ink-muted group-hover:text-accent transition-colors"
+                          className="shrink-0 mt-1 text-ink-muted group-hover:text-mint transition-colors"
                           aria-hidden="true"
                         >
                           {open ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
@@ -626,7 +626,6 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
         </div>
       </section>
 
-      {/* ─── 6. FINAL CTA BAND ─── */}
       <CtaBand
         eyebrow="Still have questions?"
         heading="Speak directly with our technical team."

@@ -5,31 +5,26 @@
   --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-paper: #F6F4EF;
-  --color-surface: #FFFFFF;
-  --color-tint: #ECE8DF;
-  --color-obsidian: #111114;
-  --color-obsidian-soft: #1B1B20;
-  --color-ink: #111114;
-  --color-ink-secondary: #43434C;
-  --color-ink-muted: #5E5E68;
-  --color-ink-on-dark: #F6F4EF;
-  --color-ink-on-dark-muted: #B6B5BF;
-  --color-line: #D4D0C7;
-  --color-line-strong: #B4AFA4;
-  --color-line-dark: #2C2C34;
-  --color-accent: #6418C3;
-  --color-accent-hover: #4C1197;
-  --color-accent-bright: #C892FF;
-  --color-accent-tint: #EFE7FB;
-  --color-live: #15803D;
-  --color-live-bright: #4ADE80;
+  --color-void: #06060A;
+  --color-stage: #0B0B12;
+  --color-panel: #12121B;
+  --color-panel-elevated: #171722;
+  --color-ink: #F5F3EE;
+  --color-ink-secondary: #B9B8C6;
+  --color-ink-muted: #8C8CA0;
+  --color-line: rgba(245, 243, 238, 0.11);
+  --color-line-strong: rgba(245, 243, 238, 0.24);
+  --color-iris: #B87CFF;
+  --color-iris-deep: #7B3CE0;
+  --color-mint: #4FF0B7;
+  --color-mint-deep: #1E9E72;
 }
 
 @layer base {
   html {
-    background-color: var(--color-paper);
+    background-color: var(--color-void);
     color: var(--color-ink);
+    color-scheme: dark;
     font-family: var(--font-body);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -39,7 +34,7 @@
   }
 
   body {
-    background-color: var(--color-paper);
+    background-color: var(--color-void);
     color: var(--color-ink);
     overflow-x: clip;
     min-block-size: 100dvh;
@@ -55,17 +50,13 @@
   }
 
   ::selection {
-    background-color: var(--color-accent);
-    color: #FFFFFF;
+    background-color: var(--color-iris);
+    color: #06060A;
   }
 
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-iris);
     outline-offset: 3px;
-  }
-
-  .dark-band :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-    outline-color: var(--color-accent-bright);
   }
 }
 
@@ -91,44 +82,58 @@
   position: fixed;
   top: 1rem;
   left: 1rem;
-  z-index: 100;
-  background-color: var(--color-obsidian);
-  color: var(--color-ink-on-dark);
+  z-index: 120;
+  background-color: var(--color-panel-elevated);
+  color: var(--color-ink);
   padding: 0.75rem 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  border: 2px solid var(--color-accent-bright);
+  border: 2px solid var(--color-iris);
 }
 
-/* Subtle architectural grid background (pure CSS hairlines, zero bloat) */
-.editorial-grid {
+/* Precision spatial drafting grid on obsidian void */
+.spatial-grid {
   background-image:
-    linear-gradient(to right, rgb(17 17 20 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(17 17 20 / 0.045) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(to right, rgba(245, 243, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 238, 0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
 }
 
-.editorial-grid-dark {
-  background-image:
-    linear-gradient(to right, rgb(246 244 239 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(246 244 239 / 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
+.spatial-vignette {
+  background: radial-gradient(
+    ellipse 70% 60% at 68% 42%,
+    rgba(184, 124, 255, 0.11),
+    rgba(79, 240, 183, 0.03) 45%,
+    transparent 75%
+  );
 }
 
-/* Native tabular figures for metrics and indices */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Forced colors support for high-contrast users */
+/* Architectural hairline frame */
+.optical-frame {
+  border: 1px solid var(--color-line);
+  background-color: rgba(11, 11, 18, 0.72);
+}
+
+/* Custom subtle scrollbars for filter strips */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (forced-colors: active) {
   .status-dot {
     background-color: CanvasText;
     border: 1px solid CanvasText;
   }
-  .hairline-card {
+  .optical-frame {
     border: 1px solid CanvasText;
   }
 }

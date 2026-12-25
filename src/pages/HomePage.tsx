@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, ExternalLink } from 'lucide-react';
@@ -14,227 +14,189 @@ import {
 } from '../data/fluxurious';
 import { Reveal, STUDIO_EASE } from '../components/Reveal';
 import { CtaBand } from '../components/CtaBand';
-import { StudioCube } from '../components/StudioCube';
+import { OpticalFallback } from '../components/three/SceneShell';
+import type { PrismAccent } from '../components/three/FluxPrismScene';
+
+const FluxPrismScene = lazy(() => import('../components/three/FluxPrismScene'));
+const StudioCubeScene = lazy(() => import('../components/three/StudioCubeScene'));
 
 interface HomePageProps {
   onOpenBrief: (service?: string) => void;
 }
 
-const HERO_PREVIEWS = [
-  FEATURED_PROJECTS[0], // NetWealth India
-  FEATURED_PROJECTS[2], // DreamStack
-  FEATURED_PROJECTS[1], // Bayside Sports
-  FEATURED_PROJECTS[3], // FitZone Gym
+const PRISM_ACCENTS: Array<{ id: PrismAccent; label: string; dot: string }> = [
+  { id: 'iris', label: 'Iris', dot: '#B87CFF' },
+  { id: 'mint', label: 'Mint', dot: '#4FF0B7' },
+  { id: 'chrome', label: 'Chrome', dot: '#E8E6E1' },
 ];
 
 export function HomePage({ onOpenBrief }: HomePageProps) {
-  const [heroIndex, setHeroIndex] = useState(0);
+  const [prismAccent, setPrismAccent] = useState<PrismAccent>('iris');
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
   const [activeWeek, setActiveWeek] = useState(0);
 
-  const heroProject = HERO_PREVIEWS[heroIndex];
   const activeProject = FEATURED_PROJECTS[activeProjectIndex];
   const currentWeek = FOUR_WEEK_ROADMAP[activeWeek];
 
   return (
-    <div className="bg-paper text-ink">
-      {/* ─── 1. HERO ─── */}
-      <section className="editorial-grid border-b border-line">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-            {/* Left Copy */}
-            <div className="lg:col-span-6 xl:col-span-6 flex flex-col">
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: STUDIO_EASE }}
-                className="inline-flex items-center gap-2.5 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent mb-6"
-              >
-                <span className="w-6 h-[1.5px] bg-accent inline-block" aria-hidden="true" />
-                Rapid MVP &amp; Digital Product Studio
-              </motion.p>
+    <div className="bg-void text-ink">
+      {/* ─── 1. IMMERSIVE SPATIAL HERO ─── */}
+      <section className="relative min-h-[calc(100dvh-74px)] flex flex-col justify-between overflow-hidden border-b border-line spatial-grid">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 spatial-vignette"
+        />
 
-              <motion.h1
-                id="main-heading"
-                tabIndex={-1}
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.05, ease: STUDIO_EASE }}
-                className="text-[clamp(2.55rem,5.4vw,4.6rem)] font-semibold leading-[1.0] tracking-[-0.04em] text-ink outline-none"
-              >
-                Launch-Ready Websites &amp; Apps.{' '}
-                <span className="text-accent">MVPs Built in 1 Week*</span>
-              </motion.h1>
+        {/* Full-bleed R3F Spatial Centerpiece */}
+        <div className="pointer-events-none absolute inset-0 lg:left-[30%] z-0 opacity-85 lg:opacity-100">
+          <Suspense fallback={<OpticalFallback accentColor="#B87CFF" />}>
+            <FluxPrismScene accent={prismAccent} />
+          </Suspense>
+        </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.14, ease: STUDIO_EASE }}
-                className="mt-6 text-[1.05rem] sm:text-[1.125rem] leading-[1.65] text-ink-secondary max-w-[48ch]"
-              >
-                Custom digital products, designed with precision and delivered
-                with speed — no shortcuts, no compromises. Built in Thane,
-                Mumbai Metro for ambitious teams worldwide.
-              </motion.p>
+        {/* Contrast protection scrim behind left typography */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-void via-void/82 to-void/15 lg:via-void/65"
+        />
 
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.22, ease: STUDIO_EASE }}
-                className="mt-9 flex flex-col sm:flex-row gap-3"
-              >
-                <button
-                  type="button"
-                  onClick={() => onOpenBrief()}
-                  className="inline-flex items-center justify-center gap-2 bg-obsidian text-ink-on-dark px-7 py-4 text-[0.95rem] font-medium transition-all duration-200 hover:bg-accent active:scale-[0.98] cursor-pointer"
-                >
-                  <span>Start a Project</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+        {/* Main Hero Content */}
+        <div className="relative z-10 mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 pt-10 pb-8 sm:pt-12 lg:pt-14 flex-1 flex flex-col justify-center">
+          <div className="max-w-[680px]">
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: STUDIO_EASE }}
+              className="inline-flex items-center gap-3 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint mb-5"
+            >
+              <span className="w-7 h-[1.5px] bg-mint inline-block" aria-hidden="true" />
+              Rapid MVP &amp; Digital Product Studio
+            </motion.p>
 
-                <Link
-                  to="/services"
-                  className="inline-flex items-center justify-center gap-2 border border-line-strong bg-paper/70 px-7 py-4 text-[0.95rem] font-medium text-ink transition-colors hover:border-obsidian hover:bg-surface"
-                >
-                  <span>Explore Services</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </motion.div>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="mt-4 font-mono text-[0.7rem] text-ink-muted leading-relaxed"
-              >
-                * Focused single-sprint MVPs &amp; prototypes; full-stack platforms follow our structured 4-week roadmap.
-              </motion.p>
-
-              {/* Inline Studio Proof Bar */}
-              <motion.dl
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.32, ease: STUDIO_EASE }}
-                className="mt-10 pt-7 border-t border-line grid grid-cols-3 gap-4 sm:gap-6"
-              >
-                {STUDIO_STATS.slice(0, 3).map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="font-mono text-[0.68rem] uppercase tracking-[0.06em] text-ink-muted">
-                      {stat.label}
-                    </dt>
-                    <dd className="font-[family-name:var(--font-display)] text-[1.5rem] sm:text-[1.85rem] font-semibold tracking-[-0.03em] text-ink tabular-nums mt-0.5">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </motion.dl>
-            </div>
-
-            {/* Right Interactive Product Showcase */}
-            <motion.div
+            <motion.h1
+              id="main-heading"
+              tabIndex={-1}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.16, ease: STUDIO_EASE }}
-              className="lg:col-span-6 xl:col-span-6"
+              transition={{ duration: 0.65, delay: 0.06, ease: STUDIO_EASE }}
+              className="text-[clamp(2.5rem,5.2vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.042em] text-ink outline-none"
             >
-              <div className="hairline-card border border-line-strong bg-surface">
-                {/* Browser Chrome Bar */}
-                <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-line bg-tint/60">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-2.5 h-2.5 border border-line-strong bg-surface shrink-0" aria-hidden="true" />
-                    <span className="font-mono text-[0.72rem] text-ink-secondary truncate">
-                      {heroProject.category} · {heroProject.name}
-                    </span>
-                  </div>
-                  {heroProject.liveUrl && (
-                    <a
-                      href={heroProject.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-accent hover:text-accent-hover shrink-0"
-                    >
-                      <span>Live</span>
-                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
+              Launch-Ready Websites &amp; Apps.{' '}
+              <span className="text-iris">MVPs Built in 1 Week*</span>
+            </motion.h1>
 
-                {/* Screenshot Frame (matches 2:1 desktop viewport ratio so text never clips) */}
-                <div className="relative aspect-[1440/710] bg-surface overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={heroProject.id}
-                      src={heroProject.image}
-                      alt={heroProject.imageAlt}
-                      width={1440}
-                      height={710}
-                      initial={{ opacity: 0, scale: 1.015 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.3, ease: STUDIO_EASE }}
-                      className="absolute inset-0 w-full h-full object-contain bg-surface"
-                      fetchPriority={heroIndex === 0 ? 'high' : 'auto'}
-                    />
-                  </AnimatePresence>
-                </div>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.14, ease: STUDIO_EASE }}
+              className="mt-5 text-[1.02rem] sm:text-[1.1rem] leading-[1.62] text-ink-secondary max-w-[48ch]"
+            >
+              Custom digital products, designed with serious intent and
+              engineered with speed — no shortcuts, no compromises. Built in
+              Thane, Mumbai Metro for ambitious teams worldwide.
+            </motion.p>
 
-                {/* Preview Switcher Tabs */}
-                <div
-                  role="tablist"
-                  aria-label="Preview shipped Fluxurious Tech projects"
-                  className="grid grid-cols-2 sm:grid-cols-4 border-t border-line divide-y sm:divide-y-0 sm:divide-x divide-line"
-                >
-                  {HERO_PREVIEWS.map((project, idx) => {
-                    const active = idx === heroIndex;
-                    return (
-                      <button
-                        key={project.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setHeroIndex(idx)}
-                        className={`relative px-3.5 py-3 text-left transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-obsidian text-ink-on-dark'
-                            : 'bg-surface text-ink-secondary hover:bg-tint/70 hover:text-ink'
-                        }`}
-                      >
-                        <span
-                          className={`block font-mono text-[0.65rem] tabular-nums ${
-                            active ? 'text-accent-bright' : 'text-ink-muted'
-                          }`}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <span className="block text-[0.8rem] font-medium truncate mt-0.5">
-                          {project.name}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-              <p className="mt-3 font-mono text-[0.7rem] text-ink-muted flex items-center justify-between gap-4">
-                <span>Shipped client &amp; studio builds — zero mockups</span>
-                <span className="tabular-nums">0{heroIndex + 1} / 0{HERO_PREVIEWS.length}</span>
-              </p>
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.22, ease: STUDIO_EASE }}
+              className="mt-7 flex flex-col sm:flex-row gap-3.5"
+            >
+              <button
+                type="button"
+                onClick={() => onOpenBrief()}
+                className="inline-flex items-center justify-center gap-2 bg-ink text-void px-7 py-4 text-[0.95rem] font-semibold transition-all duration-200 hover:bg-mint active:scale-[0.98] cursor-pointer"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+
+              <Link
+                to="/services"
+                className="inline-flex items-center justify-center gap-2 border border-line-strong bg-void/70 backdrop-blur-sm px-7 py-4 text-[0.95rem] font-medium text-ink transition-colors hover:border-iris hover:text-iris"
+              >
+                <span>Explore Services</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
             </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-4 font-mono text-[0.7rem] text-ink-muted leading-relaxed"
+            >
+              * Focused single-sprint MVPs &amp; prototypes; full-stack platforms follow our structured 4-week roadmap.
+            </motion.p>
+          </div>
+        </div>
+
+        {/* Bottom Hero Telemetry Bar & Optical Material Control */}
+        <div className="relative z-10 border-t border-line bg-void/75 backdrop-blur-sm">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <dl className="grid grid-cols-3 gap-6 sm:gap-10">
+              {STUDIO_STATS.slice(0, 3).map((stat) => (
+                <div key={stat.label}>
+                  <dt className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-ink-muted">
+                    {stat.label}
+                  </dt>
+                  <dd className="font-[family-name:var(--font-display)] text-[1.4rem] sm:text-[1.75rem] font-semibold tracking-[-0.03em] text-ink tabular-nums mt-0.5">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 border-t lg:border-t-0 border-line pt-4 lg:pt-0">
+              <span className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-muted">
+                Prism Optics
+              </span>
+              <div
+                role="group"
+                aria-label="Hero 3D prism finish"
+                className="inline-flex items-center border border-line divide-x divide-line"
+              >
+                {PRISM_ACCENTS.map((item) => {
+                  const active = prismAccent === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setPrismAccent(item.id)}
+                      className={`inline-flex items-center gap-2 px-3.5 py-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-panel-elevated text-ink'
+                          : 'bg-transparent text-ink-muted hover:text-ink'
+                      }`}
+                    >
+                      <span
+                        className="w-2 h-2 rounded-full shrink-0"
+                        style={{ backgroundColor: item.dot }}
+                        aria-hidden="true"
+                      />
+                      <span>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* ─── 2. AUDIENCE STRIP ─── */}
-      <section aria-label="Who we build for" className="border-b border-line bg-tint/55">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-6">
+      <section aria-label="Who we build for" className="border-b border-line bg-stage">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-6">
           <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-8">
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-muted shrink-0">
+            <p className="font-mono text-[0.66rem] uppercase tracking-[0.12em] text-ink-muted shrink-0">
               Built for high-growth teams
             </p>
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.9rem] font-medium text-ink-secondary">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.88rem] font-medium text-ink-secondary">
               {AUDIENCES.map((audience, i) => (
                 <li key={audience} className="inline-flex items-center gap-3">
                   {i > 0 && (
-                    <span className="hidden sm:inline-block w-1 h-1 bg-line-strong" aria-hidden="true" />
+                    <span className="hidden sm:inline-block w-1 h-1 bg-iris/70" aria-hidden="true" />
                   )}
                   <span>{audience}</span>
                 </li>
@@ -244,48 +206,58 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
         </div>
       </section>
 
-      {/* ─── 3. COMPANY INTRO & CORE OFFERINGS (DARK BAND) ─── */}
-      <section className="dark-band bg-obsidian text-ink-on-dark border-b border-line-dark">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
-          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 lg:items-end mb-14 lg:mb-16">
-            <div className="lg:col-span-5 space-y-4">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent-bright">
+      {/* ─── 3. CORE OFFERINGS + INTERACTIVE R3F CUBE ─── */}
+      <section className="bg-void border-b border-line">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
+          <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:items-end mb-16">
+            <div className="lg:col-span-6 space-y-4">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint">
                 Core Offerings
               </p>
-              <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              <h2 className="text-[clamp(2.1rem,4.2vw,3.5rem)] font-semibold leading-[1.03] tracking-[-0.035em]">
                 What We Build
               </h2>
-              <p className="text-[1rem] leading-[1.65] text-ink-on-dark-muted max-w-[44ch]">
-                High-performance websites, sleek mobile apps, and reliable
+              <p className="text-[1.02rem] leading-[1.68] text-ink-secondary max-w-[46ch]">
+                High-performance websites, sleek mobile apps, and scalable
                 backend systems — structured with clear deliverables and direct
                 senior engineering access.
               </p>
             </div>
-            <div className="lg:col-span-4 hidden lg:block" />
-            <div className="lg:col-span-3 w-full max-w-[300px] lg:max-w-none">
-              <StudioCube />
+
+            <div className="lg:col-span-2 hidden lg:block" />
+
+            <div className="lg:col-span-4 w-full">
+              <Suspense
+                fallback={
+                  <div className="optical-frame h-[280px] flex items-center justify-center">
+                    <OpticalFallback accentColor="#4FF0B7" label="Loading 3D" />
+                  </div>
+                }
+              >
+                <StudioCubeScene />
+              </Suspense>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-line-dark">
+          <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-line">
             {CORE_OFFERINGS.map((offering, idx) => (
               <Reveal
                 key={offering.title}
-                delay={idx * 0.08}
-                className="border-r border-b border-line-dark flex flex-col bg-obsidian-soft/40 hover:bg-obsidian-soft transition-colors duration-300"
+                delay={idx * 0.06}
+                className="border-r border-b border-line flex flex-col bg-stage/60 hover:bg-panel transition-colors duration-300"
               >
                 <div className="p-6 sm:p-8 flex-1 flex flex-col">
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-[0.72rem] text-accent-bright tabular-nums">
+                    <span className="font-mono text-[0.72rem] text-iris tabular-nums">
                       {offering.index}
                     </span>
-                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-ink-on-dark-muted">
+                    <span className="font-mono text-[0.65rem] uppercase tracking-[0.1em] text-ink-muted">
                       Core Discipline
                     </span>
                   </div>
 
-                  {/* Framed authentic media */}
-                  <div className="relative aspect-[16/10] bg-obsidian border border-line-dark mb-7 overflow-hidden flex items-center justify-center p-2">
+                  {/* Uncropped authentic media */}
+                  <div className="relative aspect-[16/10] bg-void border border-line mb-7 overflow-hidden flex items-center justify-center p-2">
                     {offering.aspect === 'portrait' ? (
                       <img
                         src={offering.image}
@@ -307,17 +279,17 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     )}
                   </div>
 
-                  <h3 className="text-[1.55rem] font-semibold tracking-[-0.025em] text-ink-on-dark">
+                  <h3 className="text-[1.55rem] font-semibold tracking-[-0.025em] text-ink">
                     {offering.title}
                   </h3>
-                  <p className="mt-3 text-[0.95rem] leading-[1.65] text-ink-on-dark-muted flex-1">
+                  <p className="mt-3 text-[0.94rem] leading-[1.65] text-ink-secondary flex-1">
                     {offering.summary}
                   </p>
 
-                  <ul className="mt-6 pt-5 border-t border-line-dark flex flex-wrap gap-x-4 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.05em] text-ink-on-dark-muted">
+                  <ul className="mt-6 pt-5 border-t border-line flex flex-wrap gap-x-4 gap-y-2 font-mono text-[0.68rem] uppercase tracking-[0.06em] text-ink-muted">
                     {offering.deliverables.map((item) => (
                       <li key={item} className="inline-flex items-center gap-1.5">
-                        <span className="w-1 h-1 bg-accent-bright" aria-hidden="true" />
+                        <span className="w-1 h-1 bg-mint" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -326,9 +298,9 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
 
                 <Link
                   to="/services"
-                  className="px-6 sm:px-8 py-4 border-t border-line-dark flex items-center justify-between text-[0.875rem] font-medium text-ink-on-dark hover:bg-accent-bright hover:text-obsidian transition-colors"
+                  className="px-6 sm:px-8 py-4 border-t border-line flex items-center justify-between text-[0.875rem] font-medium text-ink hover:bg-iris hover:text-void transition-colors"
                 >
-                  <span>View specifications</span>
+                  <span>Explore 3D specifications</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </Reveal>
@@ -338,20 +310,20 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
       </section>
 
       {/* ─── 4. FEATURED WORK (INTERACTIVE SPLIT INDEX) ─── */}
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
+      <section className="border-b border-line bg-stage">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
           <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 lg:mb-16">
             <div className="space-y-4">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-iris">
                 Proven Execution
               </p>
-              <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              <h2 className="text-[clamp(2.1rem,4.2vw,3.5rem)] font-semibold leading-[1.03] tracking-[-0.035em]">
                 Featured Projects
               </h2>
             </div>
             <p className="text-[1rem] leading-[1.65] text-ink-secondary max-w-[44ch]">
-              Transforming ideas into digital products. Select any project below
-              to inspect the live interface and scope.
+              Authentic shipped client &amp; studio builds. Select any project
+              below to inspect the full interface and live link.
             </p>
           </Reveal>
 
@@ -373,14 +345,14 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     onClick={() => setActiveProjectIndex(idx)}
                     className={`w-full text-left py-4 sm:py-5 px-3 sm:px-4 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-surface border-l-2 border-l-accent'
-                        : 'hover:bg-tint/60 border-l-2 border-l-transparent'
+                        ? 'bg-panel border-l-2 border-l-mint'
+                        : 'hover:bg-panel/50 border-l-2 border-l-transparent'
                     }`}
                   >
                     <div className="flex items-baseline gap-4 min-w-0">
                       <span
                         className={`font-mono text-[0.72rem] tabular-nums shrink-0 ${
-                          isActive ? 'text-accent font-medium' : 'text-ink-muted'
+                          isActive ? 'text-mint font-medium' : 'text-ink-muted'
                         }`}
                       >
                         {project.index}
@@ -396,7 +368,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     </div>
                     <ArrowRight
                       className={`w-4 h-4 shrink-0 transition-transform ${
-                        isActive ? 'text-accent translate-x-0.5' : 'text-ink-muted'
+                        isActive ? 'text-mint translate-x-0.5' : 'text-ink-muted'
                       }`}
                       aria-hidden="true"
                     />
@@ -407,15 +379,15 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
 
             {/* Active Project Showcase */}
             <div className="lg:col-span-7">
-              <div className="border border-line-strong bg-surface">
-                <div className="relative aspect-[1440/740] bg-tint overflow-hidden border-b border-line flex items-center justify-center">
+              <div className="border border-line-strong bg-panel">
+                <div className="relative aspect-[1440/720] bg-void overflow-hidden border-b border-line flex items-center justify-center p-2">
                   <AnimatePresence mode="wait">
                     <motion.img
                       key={activeProject.id}
                       src={activeProject.image}
                       alt={activeProject.imageAlt}
                       width={1440}
-                      height={740}
+                      height={720}
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
@@ -431,7 +403,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                       {activeProject.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-[0.68rem] uppercase tracking-[0.06em] border border-line px-2.5 py-1 text-ink-secondary"
+                          className="font-mono text-[0.66rem] uppercase tracking-[0.06em] border border-line px-2.5 py-1 text-ink-secondary"
                         >
                           {tag}
                         </span>
@@ -446,21 +418,21 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     <h3 className="text-[1.6rem] sm:text-[1.85rem] font-semibold tracking-[-0.025em] text-ink">
                       {activeProject.name}
                     </h3>
-                    <p className="text-[0.95rem] font-medium text-accent mt-1">
+                    <p className="text-[0.95rem] font-medium text-iris mt-1">
                       {activeProject.tagline}
                     </p>
-                    <p className="text-[0.98rem] leading-[1.65] text-ink-secondary mt-3">
+                    <p className="text-[0.96rem] leading-[1.65] text-ink-secondary mt-3">
                       {activeProject.description}
                     </p>
                   </div>
 
-                  <div className="pt-2 flex flex-wrap items-center gap-4">
+                  <div className="pt-2 flex flex-wrap items-center gap-5">
                     {activeProject.liveUrl && (
                       <a
                         href={activeProject.liveUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-obsidian text-ink-on-dark px-5 py-3 text-[0.875rem] font-medium hover:bg-accent transition-colors"
+                        className="inline-flex items-center gap-2 bg-ink text-void px-5 py-3 text-[0.875rem] font-semibold hover:bg-mint transition-colors"
                       >
                         <span>Visit Live Site</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -469,7 +441,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     <button
                       type="button"
                       onClick={() => onOpenBrief(activeProject.category)}
-                      className="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-ink underline underline-offset-4 hover:text-accent transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-[0.875rem] font-medium text-ink underline underline-offset-4 hover:text-iris transition-colors cursor-pointer"
                     >
                       <span>Build something similar</span>
                       <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -483,14 +455,14 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
       </section>
 
       {/* ─── 5. UNDER THE HOOD (6-CAPABILITY LEDGER) ─── */}
-      <section className="border-b border-line bg-tint/45">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
+      <section className="border-b border-line bg-void spatial-grid">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-end mb-14">
             <div className="lg:col-span-6 space-y-4">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint">
                 Tech Stack &amp; Capabilities
               </p>
-              <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              <h2 className="text-[clamp(2.1rem,4vw,3.35rem)] font-semibold leading-[1.05] tracking-[-0.032em]">
                 What&apos;s Under the Hood
               </h2>
             </div>
@@ -507,11 +479,11 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
             {CAPABILITIES.map((cap, idx) => (
               <Reveal
                 key={cap.index}
-                delay={(idx % 3) * 0.06}
-                className="group border-r border-b border-line bg-paper p-7 sm:p-8 flex flex-col justify-between transition-colors duration-200 hover:bg-surface"
+                delay={(idx % 3) * 0.05}
+                className="group border-r border-b border-line bg-void/85 p-7 sm:p-8 flex flex-col justify-between transition-colors duration-200 hover:bg-panel"
               >
                 <div>
-                  <span className="font-mono text-[0.72rem] text-accent tabular-nums">
+                  <span className="font-mono text-[0.72rem] text-iris tabular-nums">
                     {cap.index}
                   </span>
                   <h3 className="mt-5 text-[1.35rem] font-semibold tracking-[-0.02em] text-ink">
@@ -521,7 +493,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     {cap.description}
                   </p>
                 </div>
-                <p className="mt-7 pt-4 border-t border-line font-mono text-[0.7rem] tracking-[0.03em] text-ink-muted">
+                <p className="mt-7 pt-4 border-t border-line font-mono text-[0.68rem] tracking-[0.04em] text-ink-muted group-hover:text-mint transition-colors">
                   {cap.stack}
                 </p>
               </Reveal>
@@ -531,14 +503,14 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
       </section>
 
       {/* ─── 6. 4-WEEK SPRINT ROADMAP ─── */}
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
+      <section className="border-b border-line bg-stage">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-end mb-14">
             <div className="lg:col-span-6 space-y-4">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-iris">
                 4-Week Sprint Roadmap
               </p>
-              <h2 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+              <h2 className="text-[clamp(2.1rem,4vw,3.35rem)] font-semibold leading-[1.05] tracking-[-0.032em]">
                 How We Deliver Fast
               </h2>
             </div>
@@ -550,7 +522,6 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
             </div>
           </Reveal>
 
-          {/* Interactive Stepper Bar */}
           <div
             role="tablist"
             aria-label="4-week sprint phases"
@@ -566,12 +537,12 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                   aria-selected={active}
                   onClick={() => setActiveWeek(idx)}
                   className={`relative text-left px-4 sm:px-6 py-5 transition-colors cursor-pointer ${
-                    active ? 'bg-surface' : 'hover:bg-tint/60'
+                    active ? 'bg-panel' : 'hover:bg-panel/45'
                   }`}
                 >
                   <span
                     className={`font-mono text-[0.7rem] uppercase tracking-[0.1em] ${
-                      active ? 'text-accent font-medium' : 'text-ink-muted'
+                      active ? 'text-mint font-medium' : 'text-ink-muted'
                     }`}
                   >
                     {item.week}
@@ -583,7 +554,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     <motion.span
                       layoutId="roadmap-active-bar"
                       transition={{ duration: 0.35, ease: STUDIO_EASE }}
-                      className="absolute inset-x-0 bottom-0 h-[3px] bg-accent"
+                      className="absolute inset-x-0 bottom-0 h-[2.5px] bg-mint"
                       aria-hidden="true"
                     />
                   )}
@@ -592,19 +563,18 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
             })}
           </div>
 
-          {/* Active Week Detail Panel */}
-          <div className="mt-0 border-x border-b border-line bg-surface">
+          <div className="border-x border-b border-line bg-panel">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentWeek.week}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: STUDIO_EASE }}
+                transition={{ duration: 0.25, ease: STUDIO_EASE }}
                 className="p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:items-center"
               >
                 <div className="lg:col-span-8 space-y-4">
-                  <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-accent">
+                  <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-mint">
                     {currentWeek.week} — {currentWeek.phase}
                   </p>
                   <h3 className="text-[clamp(1.5rem,2.6vw,2.15rem)] font-semibold tracking-[-0.025em] leading-[1.15] text-ink">
@@ -616,7 +586,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                 </div>
 
                 <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-line pt-6 lg:pt-0 lg:pl-8">
-                  <p className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-muted mb-4">
+                  <p className="font-mono text-[0.66rem] uppercase tracking-[0.1em] text-ink-muted mb-4">
                     Key Milestones
                   </p>
                   <ul className="space-y-3">
@@ -625,7 +595,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                         key={output}
                         className="flex items-center gap-3 text-[0.95rem] font-medium text-ink"
                       >
-                        <Check className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
+                        <Check className="w-4 h-4 text-mint shrink-0" aria-hidden="true" />
                         <span>{output}</span>
                       </li>
                     ))}
@@ -638,22 +608,22 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
       </section>
 
       {/* ─── 7. WHY CHOOSE FLUXURIOUS TECH ─── */}
-      <section className="border-b border-line bg-tint/45">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
+      <section className="border-b border-line bg-void">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24">
           <Reveal className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
             <div className="space-y-4">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-mint">
                 Why Fluxurious Tech
               </p>
-              <h2 className="text-[clamp(2rem,3.8vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
+              <h2 className="text-[clamp(2rem,3.8vw,3.15rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
                 Built for speed, designed for ownership
               </h2>
             </div>
             <Link
               to="/about"
-              className="inline-flex items-center gap-2 font-medium text-[0.95rem] text-ink border-b border-obsidian pb-1 hover:text-accent hover:border-accent transition-colors self-start md:self-auto"
+              className="inline-flex items-center gap-2 font-medium text-[0.95rem] text-ink border-b border-line-strong pb-1 hover:text-iris hover:border-iris transition-colors self-start md:self-auto"
             >
-              <span>Read our studio approach</span>
+              <span>Explore our studio orbit</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </Reveal>
@@ -662,14 +632,14 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
             {STUDIO_STANDARDS.map((item, idx) => (
               <Reveal
                 key={item.index}
-                delay={idx * 0.06}
-                className={`py-8 ${
+                delay={idx * 0.05}
+                className={`py-8 pr-6 ${
                   idx > 0 ? 'lg:pl-7 lg:border-l lg:border-line' : ''
                 } ${idx % 2 === 1 ? 'md:pl-7 md:border-l md:border-line lg:pl-7' : ''} ${
                   idx < 2 ? 'border-b border-line lg:border-b-0' : ''
-                } ${idx === 2 ? 'border-b md:border-b-0 border-line' : ''} pr-6`}
+                } ${idx === 2 ? 'border-b md:border-b-0 border-line' : ''}`}
               >
-                <span className="font-mono text-[0.72rem] text-accent tabular-nums">
+                <span className="font-mono text-[0.72rem] text-iris tabular-nums">
                   {item.index}
                 </span>
                 <h3 className="mt-4 text-[1.2rem] font-semibold tracking-[-0.02em] text-ink">
@@ -684,14 +654,14 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
         </div>
       </section>
 
-      {/* ─── 8. TESTIMONIALS (PURE TYPOGRAPHIC EDITORIAL) ─── */}
-      <section className="bg-paper">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28">
+      {/* ─── 8. TESTIMONIALS (PURE TYPOGRAPHIC) ─── */}
+      <section className="bg-void">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-20 sm:py-24 lg:py-28 border-t border-line">
           <Reveal className="mb-14 space-y-4">
-            <p className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent">
+            <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-iris">
               Trust &amp; Feedback
             </p>
-            <h2 className="text-[clamp(2rem,3.8vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
+            <h2 className="text-[clamp(2rem,3.8vw,3.15rem)] font-semibold leading-[1.06] tracking-[-0.03em]">
               What clients say about working with us
             </h2>
           </Reveal>
@@ -700,14 +670,14 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
             {TESTIMONIALS.map((item, idx) => (
               <Reveal
                 key={item.author}
-                delay={idx * 0.08}
+                delay={idx * 0.06}
                 className={`py-8 lg:py-10 flex flex-col justify-between gap-8 border-b lg:border-b-0 border-line ${
                   idx > 0 ? 'lg:border-l lg:border-line lg:pl-8' : ''
                 } lg:pr-8`}
               >
                 <div>
                   <span
-                    className="block font-[family-name:var(--font-display)] text-[3rem] leading-none text-accent select-none"
+                    className="block font-[family-name:var(--font-display)] text-[3rem] leading-none text-iris select-none"
                     aria-hidden="true"
                   >
                     &ldquo;
@@ -724,7 +694,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                     </p>
                     <p className="text-[0.84rem] text-ink-muted mt-0.5">{item.role}</p>
                   </div>
-                  <span className="font-mono text-[0.7rem] text-ink-muted tabular-nums">
+                  <span className="font-mono text-[0.7rem] text-mint tabular-nums">
                     {item.index}
                   </span>
                 </div>
