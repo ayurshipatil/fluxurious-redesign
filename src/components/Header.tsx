@@ -47,29 +47,28 @@ export function Header({ onOpenBrief }: HeaderProps) {
   }, [menuOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 border-b ${
-        scrolled
-          ? 'bg-void/88 backdrop-blur-md border-line'
-          : 'bg-void/55 backdrop-blur-sm border-line/60'
-      }`}
-    >
-      <a href="#main-heading" className="skip-link visually-hidden">
+    <header className="sticky top-0 z-50 px-3 sm:px-6 pt-3 pb-2 pointer-events-none">
+      <a href="#main-heading" className="skip-link visually-hidden pointer-events-auto">
         Skip to main content
       </a>
 
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 h-[74px] flex items-center justify-between gap-6">
+      {/* Selective Liquid Glass Floating Navigation Capsule */}
+      <div
+        className={`pointer-events-auto relative z-[60] mx-auto max-w-[1340px] h-[62px] rounded-full px-4 sm:px-6 flex items-center justify-between gap-4 transition-all duration-300 liquid-glass-nav liquid-glass-refract ${
+          scrolled ? 'shadow-[0_22px_50px_-16px_rgba(0,0,0,0.92)]' : ''
+        }`}
+      >
         <Link
           to="/"
           aria-label="Fluxurious Tech — Home"
-          className="py-2 shrink-0 transition-opacity hover:opacity-80"
+          className="relative z-10 py-1.5 pl-1 shrink-0 transition-opacity hover:opacity-85"
         >
           <BrandMark />
         </Link>
 
         {/* Desktop Primary Nav */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1 lg:gap-2">
-          <ul className="flex items-center gap-1 lg:gap-2">
+        <nav aria-label="Primary" className="relative z-10 hidden md:flex items-center gap-1">
+          <ul className="flex items-center gap-1">
             {NAV_ITEMS.map((item) => {
               const active = pathname === item.to;
               return (
@@ -77,22 +76,22 @@ export function Header({ onOpenBrief }: HeaderProps) {
                   <Link
                     to={item.to}
                     aria-current={active ? 'page' : undefined}
-                    className={`relative inline-flex items-center gap-2 px-4 py-2.5 text-[0.88rem] font-medium transition-colors whitespace-nowrap ${
+                    className={`relative inline-flex items-center gap-2 px-4 py-2 rounded-full text-[0.87rem] font-medium transition-colors whitespace-nowrap ${
                       active ? 'text-ink' : 'text-ink-secondary hover:text-ink'
                     }`}
                   >
-                    <span className="font-mono text-[0.66rem] text-ink-muted tabular-nums">
-                      {item.index}
-                    </span>
-                    <span>{item.label}</span>
                     {active && (
                       <motion.span
-                        layoutId="nav-active-underline"
+                        layoutId="nav-glass-pill"
                         transition={{ duration: 0.35, ease: STUDIO_EASE }}
-                        className="absolute inset-x-4 -bottom-[1px] h-[2px] bg-iris"
+                        className="absolute inset-0 rounded-full bg-white/[0.11] border border-white/[0.2]"
                         aria-hidden="true"
                       />
                     )}
+                    <span className="relative z-10 font-mono text-[0.65rem] text-ink-muted tabular-nums">
+                      {item.index}
+                    </span>
+                    <span className="relative z-10">{item.label}</span>
                   </Link>
                 </li>
               );
@@ -100,8 +99,8 @@ export function Header({ onOpenBrief }: HeaderProps) {
           </ul>
         </nav>
 
-        <div className="hidden md:flex items-center gap-5 shrink-0">
-          <span className="hidden lg:inline-flex items-center gap-2 font-mono text-[0.68rem] tracking-[0.08em] uppercase text-ink-muted whitespace-nowrap">
+        <div className="relative z-10 hidden md:flex items-center gap-4 shrink-0">
+          <span className="hidden lg:inline-flex items-center gap-2 font-mono text-[0.66rem] tracking-[0.08em] uppercase text-ink-secondary whitespace-nowrap">
             <span
               className="status-dot w-1.5 h-1.5 rounded-full bg-mint"
               aria-hidden="true"
@@ -112,10 +111,10 @@ export function Header({ onOpenBrief }: HeaderProps) {
           <button
             type="button"
             onClick={() => onOpenBrief()}
-            className="inline-flex items-center gap-2 bg-ink text-void px-5 py-2.5 text-[0.85rem] font-semibold tracking-[0.01em] transition-all duration-200 hover:bg-mint active:scale-[0.98] whitespace-nowrap cursor-pointer"
+            className="liquid-glass-cta inline-flex items-center gap-1.5 rounded-full px-5 py-2 text-[0.84rem] font-semibold tracking-[0.01em] active:scale-[0.97] whitespace-nowrap cursor-pointer"
           >
             <span>Start a Project</span>
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
 
@@ -126,9 +125,9 @@ export function Header({ onOpenBrief }: HeaderProps) {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          className="md:hidden inline-flex items-center justify-center gap-2 min-w-[44px] min-h-[44px] px-3 border border-line-strong text-ink hover:border-iris transition-colors cursor-pointer"
+          className="relative z-10 md:hidden inline-flex items-center justify-center gap-2 min-w-[42px] min-h-[40px] rounded-full px-3.5 border border-white/20 bg-white/[0.06] text-ink hover:border-iris transition-colors cursor-pointer"
         >
-          <span className="font-mono text-[0.7rem] uppercase tracking-[0.08em]">
+          <span className="font-mono text-[0.66rem] uppercase tracking-[0.08em]">
             {menuOpen ? 'Close' : 'Menu'}
           </span>
           {menuOpen ? (
@@ -150,18 +149,18 @@ export function Header({ onOpenBrief }: HeaderProps) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMenuOpen(false)}
-              className="md:hidden fixed inset-x-0 top-[74px] bottom-0 bg-void/80 backdrop-blur-sm z-40"
+              className="pointer-events-auto md:hidden fixed inset-0 bg-void/82 backdrop-blur-sm z-40"
               aria-hidden="true"
             />
             <motion.nav
               key="mobile-drawer"
               id="mobile-nav-drawer"
               aria-label="Mobile"
-              initial={{ opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.28, ease: STUDIO_EASE }}
-              className="md:hidden fixed inset-x-0 top-[74px] z-50 bg-stage border-b border-line px-5 py-7 max-h-[calc(100dvh-74px)] overflow-y-auto"
+              className="pointer-events-auto md:hidden fixed inset-x-3 top-[86px] z-50 rounded-2xl liquid-glass-nav px-5 py-6 max-h-[calc(100dvh-104px)] overflow-y-auto"
             >
               <ul className="divide-y divide-line border-t border-b border-line">
                 {NAV_ITEMS.map((item) => {
@@ -171,7 +170,7 @@ export function Header({ onOpenBrief }: HeaderProps) {
                       <Link
                         to={item.to}
                         aria-current={active ? 'page' : undefined}
-                        className="flex items-center justify-between py-4 text-[1.45rem] font-[family-name:var(--font-display)] font-medium tracking-[-0.02em] text-ink"
+                        className="flex items-center justify-between py-4 text-[1.4rem] font-[family-name:var(--font-display)] font-medium tracking-[-0.02em] text-ink"
                       >
                         <span className="flex items-baseline gap-3">
                           <span className="font-mono text-[0.75rem] text-ink-muted">
@@ -180,7 +179,7 @@ export function Header({ onOpenBrief }: HeaderProps) {
                           <span>{item.label}</span>
                         </span>
                         {active ? (
-                          <span className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-iris border border-iris px-2 py-0.5">
+                          <span className="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-mint border border-mint/60 rounded-full px-2.5 py-0.5">
                             Current
                           </span>
                         ) : (
@@ -192,14 +191,14 @@ export function Header({ onOpenBrief }: HeaderProps) {
                 })}
               </ul>
 
-              <div className="mt-7 space-y-4">
+              <div className="mt-6 space-y-4">
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
                     onOpenBrief();
                   }}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-ink text-void px-5 py-3.5 text-[0.95rem] font-semibold hover:bg-mint transition-colors cursor-pointer"
+                  className="liquid-glass-cta w-full rounded-full inline-flex items-center justify-center gap-2 px-5 py-3.5 text-[0.95rem] font-semibold cursor-pointer"
                 >
                   <span>Start a Project</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

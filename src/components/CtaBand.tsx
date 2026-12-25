@@ -41,7 +41,7 @@ export function CtaBand({
             <button
               type="button"
               onClick={() => onOpenBrief()}
-              className="w-full sm:w-auto lg:w-full max-w-[300px] inline-flex items-center justify-center gap-2 bg-ink text-void px-6 py-4 text-[0.95rem] font-semibold transition-colors hover:bg-mint active:scale-[0.98] cursor-pointer"
+              className="liquid-glass-cta rounded-full w-full sm:w-auto lg:w-full max-w-[300px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[0.95rem] font-semibold active:scale-[0.97] cursor-pointer"
             >
               <span>{primaryLabel}</span>
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -50,7 +50,7 @@ export function CtaBand({
               href={STUDIO_CONTACT.whatsappHref}
               target="_blank"
               rel="noreferrer"
-              className="w-full sm:w-auto lg:w-full max-w-[300px] inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 text-[0.95rem] font-medium text-ink transition-colors hover:border-iris hover:text-iris"
+              className="liquid-glass-pill liquid-glass-refract rounded-full w-full sm:w-auto lg:w-full max-w-[300px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[0.95rem] font-medium text-ink transition-colors hover:border-iris hover:text-mint"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Chat on WhatsApp</span>

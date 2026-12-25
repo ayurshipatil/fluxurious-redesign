@@ -9,8 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@paper-design/shaders-react": "^0.0.84",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@shadergradient/react": "^2.4.25",
     "@types/three": "^0.188.0",
     "framer-motion": "^12.4.7",
     "lucide-react": "^0.475.0",

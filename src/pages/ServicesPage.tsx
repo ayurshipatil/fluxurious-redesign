@@ -115,14 +115,14 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBrief()}
-                className="w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 bg-ink text-void px-6 py-4 text-[0.95rem] font-semibold hover:bg-mint transition-colors active:scale-[0.98] cursor-pointer"
+                className="liquid-glass-cta rounded-full w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[0.95rem] font-semibold active:scale-[0.97] cursor-pointer"
               >
                 <span>Start Your Project</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </button>
               <a
                 href="#spatial-stage"
-                className="w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 border border-line-strong px-6 py-4 text-[0.95rem] font-medium text-ink hover:border-iris hover:text-iris transition-colors"
+                className="liquid-glass-pill liquid-glass-refract rounded-full w-full sm:w-auto lg:w-full max-w-[280px] inline-flex items-center justify-center gap-2 px-6 py-3.5 text-[0.95rem] font-medium text-ink hover:border-iris hover:text-mint transition-colors"
               >
                 <span>Inspect 8 Disciplines</span>
               </a>
@@ -377,7 +377,7 @@ export function ServicesPage({ onOpenBrief }: ServicesPageProps) {
                       <button
                         type="button"
                         onClick={() => onOpenBrief(activeService.name)}
-                        className="inline-flex items-center justify-center gap-2 bg-ink text-void px-6 py-3.5 text-[0.9rem] font-semibold hover:bg-mint transition-colors active:scale-[0.98] cursor-pointer self-start"
+                        className="liquid-glass-cta rounded-full inline-flex items-center justify-center gap-2 px-6 py-3 text-[0.9rem] font-semibold active:scale-[0.97] cursor-pointer self-start"
                       >
                         <span>Start This Project</span>
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />

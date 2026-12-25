@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { ProjectBriefModal } from './components/ProjectBriefModal';
+import { LiquidGlassDefs } from './components/LiquidGlassDefs';
 import { HomePage } from './pages/HomePage';
 import { ServicesPage } from './pages/ServicesPage';
 import { AboutPage } from './pages/AboutPage';
@@ -37,6 +38,7 @@ function AppShell() {
 
   return (
     <div className="min-h-dvh flex flex-col bg-void text-ink">
+      <LiquidGlassDefs />
       <Header onOpenBrief={openBrief} />
 
       <main className="flex-1">

@@ -10,6 +10,7 @@ export default defineConfig({
         manualChunks: {
           'vendor-three': ['three'],
           'vendor-r3f': ['@react-three/fiber', '@react-three/drei'],
+          'vendor-shaders': ['@shadergradient/react', '@paper-design/shaders-react'],
           'vendor-motion': ['framer-motion', 'motion'],
         },
       },

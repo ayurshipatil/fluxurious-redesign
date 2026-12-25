@@ -15,6 +15,7 @@ import { CtaBand } from '../components/CtaBand';
 import { OpticalFallback } from '../components/three/SceneShell';
 
 const StudioOrbitScene = lazy(() => import('../components/three/StudioOrbitScene'));
+const LiquidBrandMark = lazy(() => import('../components/LiquidBrandMark'));
 
 interface AboutPageProps {
   onOpenBrief: (service?: string) => void;
@@ -99,14 +100,14 @@ export function AboutPage({ onOpenBrief }: AboutPageProps) {
                 <button
                   type="button"
                   onClick={() => onOpenBrief()}
-                  className="inline-flex items-center justify-center gap-2 bg-ink text-void px-7 py-4 text-[0.95rem] font-semibold hover:bg-mint transition-colors active:scale-[0.98] cursor-pointer"
+                  className="liquid-glass-cta rounded-full inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] font-semibold active:scale-[0.97] cursor-pointer"
                 >
                   <span>Start Your Project</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <Link
                   to="/services"
-                  className="inline-flex items-center justify-center gap-2 border border-line-strong px-7 py-4 text-[0.95rem] font-medium text-ink hover:border-iris hover:text-iris transition-colors"
+                  className="liquid-glass-pill liquid-glass-refract rounded-full inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] font-medium text-ink hover:border-iris hover:text-mint transition-colors"
                 >
                   <span>Explore Capabilities</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -167,7 +168,28 @@ export function AboutPage({ onOpenBrief }: AboutPageProps) {
         </div>
       </section>
 
-      {/* ─── 2. MONUMENTAL STATS BAND ─── */}
+      {/* ─── 2. ONE SIGNATURE BRAND INTERACTION (LIQUID METAL WORDMARK) ─── */}
+      <section className="bg-void border-b border-line">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+          <Reveal>
+            <Suspense
+              fallback={
+                <div className="optical-frame h-[240px] flex items-center justify-center bg-[#08080D]">
+                  <img
+                    src="/assets/logo.png"
+                    alt="Fluxurious Tech"
+                    className="w-full max-w-[380px] h-auto object-contain opacity-90 px-6"
+                  />
+                </div>
+              }
+            >
+              <LiquidBrandMark />
+            </Suspense>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ─── 3. MONUMENTAL STATS BAND ─── */}
       <section className="bg-stage border-b border-line">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-16 sm:py-20">
           <p className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-iris mb-10">

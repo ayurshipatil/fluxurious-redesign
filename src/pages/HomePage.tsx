@@ -19,6 +19,7 @@ import type { PrismAccent } from '../components/three/FluxPrismScene';
 
 const FluxPrismScene = lazy(() => import('../components/three/FluxPrismScene'));
 const StudioCubeScene = lazy(() => import('../components/three/StudioCubeScene'));
+const AtmosphereShader = lazy(() => import('../components/three/AtmosphereShader'));
 
 interface HomePageProps {
   onOpenBrief: (service?: string) => void;
@@ -40,24 +41,39 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
 
   return (
     <div className="bg-void text-ink">
-      {/* ─── 1. IMMERSIVE SPATIAL HERO ─── */}
-      <section className="relative min-h-[calc(100dvh-74px)] flex flex-col justify-between overflow-hidden border-b border-line spatial-grid">
+      {/* ─── 1. IMMERSIVE SPATIAL HERO (SHADERGRADIENT + R3F PRISM) ─── */}
+      <section className="relative -mt-[82px] pt-[82px] min-h-[100dvh] flex flex-col justify-between overflow-hidden border-b border-line">
+        {/* Layer 1: Atmospheric ShaderGradient Fluid Backdrop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 spatial-vignette"
+          className="pointer-events-none absolute inset-0 z-0 opacity-75"
+        >
+          <Suspense fallback={null}>
+            <AtmosphereShader accent={prismAccent} />
+          </Suspense>
+        </div>
+
+        {/* Subtle drafting grid overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[1] spatial-grid opacity-75"
         />
 
-        {/* Full-bleed R3F Spatial Centerpiece */}
-        <div className="pointer-events-none absolute inset-0 lg:left-[30%] z-0 opacity-85 lg:opacity-100">
+        {/* Layer 2: Primary R3F Refractive Diamond Sculpture */}
+        <div className="pointer-events-none absolute inset-0 lg:left-[28%] z-[2] opacity-85 lg:opacity-100">
           <Suspense fallback={<OpticalFallback accentColor="#B87CFF" />}>
             <FluxPrismScene accent={prismAccent} />
           </Suspense>
         </div>
 
-        {/* Contrast protection scrim behind left typography */}
+        {/* Contrast protection scrim behind left typography & bottom fade */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-void via-void/82 to-void/15 lg:via-void/65"
+          className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-r from-void/92 via-void/58 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-44 z-[3] bg-gradient-to-t from-void to-transparent"
         />
 
         {/* Main Hero Content */}
@@ -105,7 +121,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onOpenBrief()}
-                className="inline-flex items-center justify-center gap-2 bg-ink text-void px-7 py-4 text-[0.95rem] font-semibold transition-all duration-200 hover:bg-mint active:scale-[0.98] cursor-pointer"
+                className="liquid-glass-cta rounded-full inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] font-semibold active:scale-[0.97] cursor-pointer"
               >
                 <span>Start a Project</span>
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -113,7 +129,7 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
 
               <Link
                 to="/services"
-                className="inline-flex items-center justify-center gap-2 border border-line-strong bg-void/70 backdrop-blur-sm px-7 py-4 text-[0.95rem] font-medium text-ink transition-colors hover:border-iris hover:text-iris"
+                className="liquid-glass-pill liquid-glass-refract rounded-full inline-flex items-center justify-center gap-2 px-7 py-3.5 text-[0.95rem] font-medium text-ink transition-colors hover:border-iris hover:text-mint"
               >
                 <span>Explore Services</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -131,16 +147,16 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
           </div>
         </div>
 
-        {/* Bottom Hero Telemetry Bar & Optical Material Control */}
-        <div className="relative z-10 border-t border-line bg-void/75 backdrop-blur-sm">
+        {/* Bottom Hero Telemetry Bar & Liquid-Glass Prism Optics Control */}
+        <div className="relative z-10 border-t border-line bg-void/55 backdrop-blur-md">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <dl className="grid grid-cols-3 gap-6 sm:gap-10">
+            <dl className="grid grid-cols-3 gap-5 sm:gap-10">
               {STUDIO_STATS.slice(0, 3).map((stat) => (
-                <div key={stat.label}>
-                  <dt className="font-mono text-[0.66rem] uppercase tracking-[0.08em] text-ink-muted">
+                <div key={stat.label} className="flex flex-col justify-between gap-1">
+                  <dt className="font-mono text-[0.64rem] sm:text-[0.66rem] uppercase tracking-[0.08em] text-ink-muted leading-snug">
                     {stat.label}
                   </dt>
-                  <dd className="font-[family-name:var(--font-display)] text-[1.4rem] sm:text-[1.75rem] font-semibold tracking-[-0.03em] text-ink tabular-nums mt-0.5">
+                  <dd className="font-[family-name:var(--font-display)] text-[1.4rem] sm:text-[1.75rem] font-semibold tracking-[-0.03em] text-ink tabular-nums">
                     {stat.value}
                   </dd>
                 </div>
@@ -148,13 +164,13 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
             </dl>
 
             <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4 border-t lg:border-t-0 border-line pt-4 lg:pt-0">
-              <span className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-muted">
+              <span className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ink-secondary">
                 Prism Optics
               </span>
               <div
                 role="group"
                 aria-label="Hero 3D prism finish"
-                className="inline-flex items-center border border-line divide-x divide-line"
+                className="liquid-glass-pill liquid-glass-refract rounded-full inline-flex items-center p-1 gap-0.5"
               >
                 {PRISM_ACCENTS.map((item) => {
                   const active = prismAccent === item.id;
@@ -164,10 +180,10 @@ export function HomePage({ onOpenBrief }: HomePageProps) {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setPrismAccent(item.id)}
-                      className={`inline-flex items-center gap-2 px-3.5 py-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
+                      className={`relative z-10 rounded-full inline-flex items-center gap-2 px-3.5 py-1.5 font-mono text-[0.68rem] uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                         active
-                          ? 'bg-panel-elevated text-ink'
-                          : 'bg-transparent text-ink-muted hover:text-ink'
+                          ? 'bg-white/[0.16] text-ink'
+                          : 'bg-transparent text-ink-secondary hover:text-ink'
                       }`}
                     >
                       <span
