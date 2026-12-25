@@ -1,5 +1,7 @@
 # Fluxurious Tech — Spatial × Liquid Redesign
 
+**Live Demo:** [https://fluxurious-redesign-lemon.vercel.app](https://fluxurious-redesign-lemon.vercel.app)
+
 A complete visual and engineering redesign of three core pages of **[fluxurioustech.com](https://www.fluxurioustech.com/)**, combining real-time 3D rendering, shader atmosphere, selective liquid-glass UI optics, and one signature liquid-chrome brand interaction.
 
 ---
@@ -8,7 +10,6 @@ A complete visual and engineering redesign of three core pages of **[fluxurioust
 
 1. **Primary Foundation — React Three Fiber v9 + Drei v10 (`pmndrs/react-three-fiber`)**
    - **`FluxPrismScene`** (`/`): Full-bleed refractive diamond sculpture (`MeshTransmissionMaterial` + brushed obsidian core + dual gyroscope rings + instanced coordinate constellation) with mouse parallax, scroll choreography, and live **Iris / Mint / Chrome** controls.
-   - **`StudioCubeScene`** (`/`): Interactive drag-to-rotate 3D cube (`PresentationControls` + `ContactShadows`) with live **Mint (`#4FF0B7`) / Iris (`#B87CFF`)** finishes.
    - **`ServiceArtifactScene`** (`/services`): Sticky spatial split-screen stage featuring **8 unique procedural 3D sculptures**, one for each real Fluxurious Tech service.
    - **`StudioOrbitScene`** (`/about`): Central obsidian diamond monolith surrounded by **5 orbital rings** linked interactively to the 5-step sprint rhythm.
    - All R3F scenes use baked procedural `<Environment resolution={256} frames={1}>` + `<Lightformer>` studio softboxes (zero external HDR downloads).
@@ -45,6 +46,8 @@ A complete visual and engineering redesign of three core pages of **[fluxurioust
 ---
 
 ## Local Development & Deployment
+
+**Live Vercel Deployment:** [https://fluxurious-redesign-lemon.vercel.app](https://fluxurious-redesign-lemon.vercel.app)
 
 ```bash
 npm install
