@@ -192,10 +192,10 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
 
 export const SHOWCASE_GALLERY = [
   {
-    title: 'Rivo Fashion',
-    discipline: 'Web Design',
-    image: '/assets/work-fashion.jpg',
-    alt: 'Rivo editorial fashion web design concept',
+    title: 'FitZone Gym',
+    discipline: 'Web Platform',
+    image: '/assets/work-gym.jpg',
+    alt: 'FitZone dark-mode fitness and membership web platform',
     kind: 'web' as const,
   },
   {
